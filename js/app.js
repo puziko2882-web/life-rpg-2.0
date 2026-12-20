@@ -1,6 +1,7 @@
 import {all,put,remove,get,clearAndRestore} from './db.js';
 import {SPHERES,STARTER_QUESTS,ACHIEVEMENTS,PROMPTS} from './data.js';
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], today=()=>new Date().toISOString().slice(0,10), uid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()), money=n=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(n||0), dateLabel=d=>new Date(d+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'});
+import {localDateKey,formatLocalDate} from './core/date.js';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], today=()=>localDateKey(), uid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()), money=n=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(n||0), dateLabel=d=>formatLocalDate(d);
 let state={profile:{name:'Игрок',xp:0,level:1,theme:localStorage.getItem('life-theme')||'dark'},quests:[],transactions:[],entries:[],goals:[],activity:[],unlocked:[],filter:'all',prompt:0,charts:[]};
 const xpForLevel=l=>500+(l-1)*250;
 function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
