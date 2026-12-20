@@ -169,3 +169,65 @@
     font-size:11px;
   }
 }
+
+
+/* Direct month and year navigation in the calendar */
+.calendar-month-trigger{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:6px 10px;
+  border:1px solid transparent;
+  border-radius:10px;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  font-weight:700;
+  cursor:pointer;
+  text-transform:capitalize;
+}
+.calendar-month-trigger:hover,
+.calendar-month-trigger[aria-expanded="true"]{
+  border-color:var(--border);
+  background:var(--surface-2,rgba(255,255,255,.04));
+}
+.calendar-month-trigger span{font-size:15px;color:var(--muted)}
+.calendar-month-picker{
+  display:flex;
+  align-items:end;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:0 0 16px;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--card,rgba(255,255,255,.03));
+}
+.calendar-month-picker[hidden]{display:none}
+.calendar-picker-field{
+  display:grid;
+  gap:6px;
+  min-width:0;
+  color:var(--muted);
+  font-size:12px;
+}
+.calendar-picker-field select{
+  min-width:130px;
+  min-height:40px;
+  padding:7px 10px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--surface,rgba(255,255,255,.05));
+  color:inherit;
+  font:inherit;
+  text-transform:capitalize;
+}
+#calendar-picker-year{min-width:100px}
+#calendar-picker-apply{min-height:40px;padding:8px 16px}
+@media(max-width:420px){
+  .calendar-month-picker{gap:8px;padding:10px}
+  .calendar-picker-field{flex:1}
+  .calendar-picker-field select{width:100%;min-width:0}
+  #calendar-picker-apply{flex:1}
+}
