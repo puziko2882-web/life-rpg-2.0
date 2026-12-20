@@ -1072,13 +1072,30 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 }
 
 
-/* Desktop sidebar: allow the full navigation and utility area to scroll independently. */
-@media(min-width:761px){
-  .sidebar{
-    height:100vh;
-    overflow-y:auto;
-    overscroll-behavior:contain;
-    scrollbar-width:thin;
-    scrollbar-color:var(--muted) transparent;
+
+
+/* Desktop sidebar scrolling: keep all sidebar sections in the scrollable flow. */
+@media (min-width: 761px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    height: auto;
+    max-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted) transparent;
+  }
+  .sidebar > .brand,
+  .sidebar > .nav-label,
+  .sidebar > nav,
+  .sidebar > .sidebar-bottom {
+    flex: 0 0 auto;
+  }
+  .sidebar-bottom {
+    margin-top: 18px;
   }
 }
