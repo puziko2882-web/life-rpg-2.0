@@ -989,3 +989,9 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
     line-height:14px;
   }
 }
+
+
+/* Give the completed-ring count a clearer gap before its caption. */
+#page-home .home-summary-grid>.home-activity-card .day-number{
+  margin-bottom:10px;
+}
