@@ -748,5 +748,12 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 #page-home .home-summary-grid .day-card{min-height:100%}
 #page-home .content-grid{grid-template-columns:minmax(0,1fr)}
 @media(max-width:760px){
-  #page-home .home-summary-grid{grid-template-columns:minmax(0,1fr);gap:13px;margin-top:13px}
+  #page-home .home-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:13px}
+  #page-home .home-summary-grid>.card{padding:16px 12px}
+  #page-home .home-summary-grid .card-head{gap:8px;align-items:flex-start}
+  #page-home .home-summary-grid .card-head h3{font-size:15px}
+  #page-home .home-summary-grid .day-number{font-size:38px}
+  #page-home .home-summary-grid .money-balance{font-size:clamp(22px,6vw,30px)}
+  #page-home .home-summary-grid .money-stats{gap:8px;flex-wrap:wrap}
+  #page-home .home-summary-grid .diary-prompt{gap:6px}
 }
