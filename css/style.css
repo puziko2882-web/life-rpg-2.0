@@ -27,6 +27,6 @@
   .calendar-day-more{font-size:8px;padding:1px 3px}
 }
 @media(max-width:390px){
-  .calendar-day{min-height:80px;padding:6px 3px}
-  .calendar-event-chip{font-size:7px;padding:3px 2px}
+  .calendar-day{min-height:96px;padding:7px 3px}
+  .calendar-event-chip{font-size:8px;padding:3px 2px}
 }
