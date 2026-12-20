@@ -696,3 +696,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
  .character-card .xp-row{margin-top:16px}
  .character-edit{top:12px;right:12px;width:35px;height:35px}
 }
+
+/* Character settings: destructive action is visually distinct but contained in the character modal. */
+.reset-progress-btn{width:100%;padding:11px 13px;border-color:color-mix(in srgb,var(--pink) 42%,var(--line));color:var(--pink);text-align:center}
+.reset-progress-btn:hover{background:color-mix(in srgb,var(--pink) 9%,transparent);border-color:var(--pink)}
