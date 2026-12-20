@@ -78,7 +78,7 @@ export async function remove(store, id) {
   });
 }
 
-export async function clearAndRestore(data) {
+export async function clearStores(names) {\n  const unique = [...new Set(names)];\n  if (!unique.length || unique.some(name => !STORES.includes(name))) throw new TypeError('Unknown or empty store list');\n  const db = await openDB();\n  const tx = db.transaction(unique, 'readwrite');\n  for (const name of unique) tx.objectStore(name).clear();\n  await new Promise((resolve, reject) => {\n    tx.oncomplete = resolve;\n    tx.onerror = () => reject(tx.error);\n    tx.onabort = () => reject(tx.error || new Error('Clear transaction aborted'));\n  });\n}\n\nexport async function clearAndRestore(data) {
   const db = await openDB();
   const tx = db.transaction(STORES, 'readwrite');
   for (const store of STORES) {
