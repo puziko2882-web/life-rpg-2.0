@@ -1,5 +1,5 @@
 import {all,put,remove,get,clearAndRestore,clearStores} from './db.js';
-import {SPHERES,STARTER_QUESTS,ACHIEVEMENTS,PROMPTS} from './data.js';
+import {SPHERES,STARTER_QUESTS,ACHIEVEMENTS,PROMPTS} from './data.js?v=40';
 import {localDateKey,formatLocalDate} from './core/date.js';
 import {initCalendar} from './modules/calendar/calendar.js';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], today=()=>localDateKey(), uid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()), money=n=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(n||0), dateLabel=d=>formatLocalDate(d);
