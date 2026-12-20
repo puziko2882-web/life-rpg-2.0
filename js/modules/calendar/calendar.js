@@ -3,6 +3,8 @@ const escapeHTML = (value = '') => String(value).replace(/[&<>"']/g, char => ({'
 const parseDate = key => { const [year, month, day] = key.split('-').map(Number); return new Date(year, month - 1, day); };
 const dateKey = date => [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
 const monthLabel = date => date.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' });
+const DEFAULT_EVENT_COLOR = '#65d7c5';
+const safeEventColor = value => /^#[0-9a-f]{6}$/i.test(String(value || '')) ? String(value) : DEFAULT_EVENT_COLOR;
 const longDate = key => parseDate(key).toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
 
 export function initCalendar({ all, put, remove, uid, today, toast }) {
@@ -36,7 +38,8 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
         const shortTitle = words.length > 1 && !['с', 'со', 'в', 'во', 'на', 'к', 'ко', 'у', 'от', 'до', 'из', 'за', 'по', 'для'].includes(second)
           ? `${words[0]} ${words[1]}`
           : (words[0] || 'Событие');
-        return `<span class="calendar-event-chip${event.done ? ' done' : ''}" title="${escapeHTML(event.title)}">${escapeHTML(shortTitle.length > 17 ? shortTitle.slice(0, 16) + '…' : shortTitle)}</span>`;
+        const color = safeEventColor(event.color);
+        return `<span class="calendar-event-chip${event.done ? ' done' : ''}" style="--event-color:${color}" title="${escapeHTML(event.title)}">${escapeHTML(shortTitle.length > 17 ? shortTitle.slice(0, 16) + '…' : shortTitle)}</span>`;
       }).join('');
       const moreEvents = dayEvents.length > 2 ? `<span class="calendar-day-more">+${dayEvents.length - 2}</span>` : '';
       return `<button type="button" class="${classes}" data-calendar-day="${key}" aria-label="${longDate(key)}, событий: ${dayEvents.length}" aria-pressed="${key === state.selected}"><span class="calendar-day-number">${date.getDate()}</span><span class="calendar-day-events">${eventLabels}${moreEvents}</span></button>`;
@@ -77,6 +80,7 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
     form.elements.date.value = event?.date || state.selected;
     form.elements.time.value = event?.time || '';
     form.elements.description.value = event?.description || '';
+    form.elements.color.value = safeEventColor(event?.color);
     $('#calendar-editor-title', root).textContent = event ? 'Изменить событие' : 'Добавить событие';
     form.querySelector('button[type="submit"]').textContent = event ? 'Сохранить изменения' : 'Сохранить событие';
     $('#calendar-editor-card', root).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -96,6 +100,7 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
       date,
       time: String(data.get('time') || ''),
       description: String(data.get('description') || '').trim(),
+      color: safeEventColor(data.get('color')),
       done: previous?.done || false,
       created: previous?.created || today(),
       updated: today()
