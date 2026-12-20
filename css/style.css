@@ -780,3 +780,54 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 #page-home .home-finance-card{cursor:pointer;transition:border-color .2s,transform .2s}
 #page-home .home-finance-card:hover,#page-home .home-finance-card:focus-visible{border-color:var(--accent);outline:none}
 #page-home .home-finance-card:focus-visible{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 28%,transparent)}
+
+
+/* Compact home overview cards */
+#page-home .home-summary-grid>section.card{
+  padding-top:12px;
+  padding-bottom:12px;
+}
+#page-home .home-summary-grid .day-card{
+  min-height:0;
+}
+#page-home .home-summary-grid .day-number{
+  font-size:48px;
+  margin:14px 0 2px;
+}
+#page-home .home-summary-grid .day-card>p{
+  margin-bottom:10px;
+}
+#page-home .home-summary-grid .day-foot{
+  margin-top:8px;
+}
+#page-home .home-summary-grid .home-finance-card .money-balance{
+  margin:12px 0 2px;
+}
+#page-home .home-summary-grid .home-finance-card .money-stats{
+  margin:10px 0 4px;
+}
+#page-home .home-summary-grid .home-finance-card .card-divider{
+  margin:8px 0 0;
+}
+@media(max-width:760px){
+  #page-home .home-summary-grid>section.card{
+    padding-top:11px;
+    padding-bottom:11px;
+  }
+  #page-home .home-summary-grid .day-number{
+    font-size:34px;
+    margin:10px 0 2px;
+  }
+  #page-home .home-summary-grid .day-card>p{
+    margin-bottom:8px;
+  }
+  #page-home .home-summary-grid .day-foot{
+    margin-top:6px;
+  }
+  #page-home .home-summary-grid .home-finance-card .money-balance{
+    margin:8px 0 1px;
+  }
+  #page-home .home-summary-grid .home-finance-card .money-stats{
+    margin:8px 0 2px;
+  }
+}
