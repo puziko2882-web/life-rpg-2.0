@@ -39,7 +39,11 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
           ? `${words[0]} ${words[1]}`
           : (words[0] || 'Событие');
         const color = safeEventColor(event.color);
-        return `<span class="calendar-event-chip${event.done ? ' done' : ''}" style="--event-color:${color}" title="${escapeHTML(event.title)}">${escapeHTML(shortTitle.length > 17 ? shortTitle.slice(0, 16) + '…' : shortTitle)}</span>`;
+        const red = parseInt(color.slice(1, 3), 16);
+        const green = parseInt(color.slice(3, 5), 16);
+        const blue = parseInt(color.slice(5, 7), 16);
+        const chipStyle = `background-color:rgba(${red},${green},${blue},.18);color:${color};border:1px solid rgba(${red},${green},${blue},.58)`;
+        return `<span class="calendar-event-chip${event.done ? ' done' : ''}" style="${chipStyle}" title="${escapeHTML(event.title)}">${escapeHTML(shortTitle.length > 17 ? shortTitle.slice(0, 16) + '…' : shortTitle)}</span>`;
       }).join('');
       const moreEvents = dayEvents.length > 2 ? `<span class="calendar-day-more">+${dayEvents.length - 2}</span>` : '';
       return `<button type="button" class="${classes}" data-calendar-day="${key}" aria-label="${longDate(key)}, событий: ${dayEvents.length}" aria-pressed="${key === state.selected}"><span class="calendar-day-number">${date.getDate()}</span><span class="calendar-day-events">${eventLabels}${moreEvents}</span></button>`;
