@@ -910,3 +910,82 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
     min-height:42px;
   }
 }
+
+
+/* Reliable alignment for the two compact home cards, including narrow phones. */
+#page-home .home-summary-grid>.home-activity-card .card-head,
+#page-home .home-summary-grid>.home-finance-card .card-head{
+  display:block;
+  height:68px;
+  min-height:68px;
+  margin:0 0 12px;
+}
+#page-home .home-summary-grid>.home-activity-card .card-head>div,
+#page-home .home-summary-grid>.home-finance-card .card-head>div{
+  width:100%;
+}
+#page-home .home-summary-grid>.home-activity-card .card-head .eyebrow,
+#page-home .home-summary-grid>.home-finance-card .card-head .eyebrow{
+  display:block;
+  line-height:12px;
+  height:12px;
+}
+#page-home .home-summary-grid>.home-activity-card .card-head h3,
+#page-home .home-summary-grid>.home-finance-card .card-head h3{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  height:40px;
+  min-height:40px;
+  line-height:20px;
+  margin:4px 0 0;
+}
+#page-home .home-summary-grid .day-number,
+#page-home .home-summary-grid .home-finance-card .money-balance{
+  display:flex;
+  align-items:flex-end;
+  justify-content:flex-start;
+  height:56px;
+  min-height:56px;
+  margin:0 0 3px;
+  line-height:1;
+  white-space:nowrap;
+}
+#page-home .home-summary-grid .day-card>p,
+#page-home .home-summary-grid .home-finance-card .money-caption{
+  height:30px;
+  min-height:30px;
+  margin:0;
+  line-height:15px;
+  display:block;
+}
+@media(max-width:760px){
+  #page-home .home-summary-grid>.home-activity-card .card-head,
+  #page-home .home-summary-grid>.home-finance-card .card-head{
+    height:62px;
+    min-height:62px;
+    margin-bottom:9px;
+  }
+  #page-home .home-summary-grid>.home-activity-card .card-head h3,
+  #page-home .home-summary-grid>.home-finance-card .card-head h3{
+    height:36px;
+    min-height:36px;
+    line-height:18px;
+    font-size:14px;
+  }
+  #page-home .home-summary-grid .day-number,
+  #page-home .home-summary-grid .home-finance-card .money-balance{
+    height:44px;
+    min-height:44px;
+    font-size:clamp(22px,6vw,30px);
+  }
+  #page-home .home-summary-grid .day-number span{font-size:17px}
+  #page-home .home-summary-grid .day-card>p,
+  #page-home .home-summary-grid .home-finance-card .money-caption{
+    height:30px;
+    min-height:30px;
+    font-size:9px;
+    line-height:14px;
+  }
+}
