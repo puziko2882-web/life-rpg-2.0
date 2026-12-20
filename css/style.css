@@ -833,16 +833,18 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 }
 
 
-/* Clickable activity overview card */
-#page-home .home-activity-card{
-  cursor:pointer;
-  transition:border-color .2s,transform .2s,box-shadow .2s;
-}
-#page-home .home-activity-card:hover{
-  border-color:color-mix(in srgb,var(--accent) 42%,var(--line));
-  transform:translateY(-1px);
+/* Clickable activity overview card: match finance-card feedback on desktop */
+@media (hover:hover) and (pointer:fine){
+  #page-home .home-activity-card{
+    cursor:pointer;
+    transition:border-color .2s,transform .2s;
+  }
+  #page-home .home-activity-card:hover{
+    border-color:var(--accent);
+    outline:none;
+  }
 }
 #page-home .home-activity-card:focus-visible{
-  outline:2px solid var(--accent);
-  outline-offset:3px;
+  outline:none;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 28%,transparent);
 }
