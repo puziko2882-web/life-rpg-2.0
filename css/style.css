@@ -1031,3 +1031,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 
 /* Keep the life-spheres heading free of the all-statistics shortcut. */
 #page-home .section-heading:has(h2) > button[data-go="statistics"]{display:none!important;}
+
+
+/* Add breathing room between today's completed-ring count and its slash. */
+#page-home .home-summary-grid>.home-activity-card .day-number span{margin-left:7px;}
