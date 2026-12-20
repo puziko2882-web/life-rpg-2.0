@@ -853,7 +853,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 /* Final normalization: both home overview cards must share the same outer geometry. */
 #page-home .home-summary-grid>.home-activity-card,
 #page-home .home-summary-grid>.home-finance-card{
-  background:var(--panel2)!important;
+  background:var(--panel)!important;
   box-shadow:var(--shadow)!important;
   padding:12px 16px!important;
   border-width:1px!important;
