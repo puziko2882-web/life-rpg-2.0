@@ -1132,3 +1132,12 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 /* Give the self-care reminder its own breathing room below Daily Focus. */
 #page-home .home-diary-prompt{margin-top:24px;}
 @media(max-width:760px){#page-home .home-diary-prompt{margin-top:20px;}}
+
+
+/* Visually distinguish system-picked and user-created daily quests. */
+.home-quest-group{display:block;}
+.home-quest-group+.home-quest-group{border-top:1px solid var(--line);margin-top:13px;padding-top:13px;}
+.home-quest-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:3px;}
+.home-quest-group-head b{font-size:11px;font-weight:750;color:var(--text);}
+.home-quest-group-head span{font-size:9px;color:var(--muted);text-align:right;}
+.home-quest-empty{margin:8px 0 2px;color:var(--muted);font-size:10px;line-height:1.5;}
