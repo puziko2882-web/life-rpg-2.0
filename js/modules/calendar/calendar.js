@@ -31,7 +31,7 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
       const dayEvents = eventsForDay(key);
       const classes = ['calendar-day', inMonth ? '' : 'outside', key === state.selected ? 'selected' : '', key === today() ? 'today' : ''].filter(Boolean).join(' ');
       const eventLabels = dayEvents.slice(0, 2).map(event => {
-        const words = String(event.title || '').trim().split(/\\s+/).filter(Boolean);
+        const words = String(event.title || '').trim().split(/\s+/).filter(Boolean);
         const second = (words[1] || '').toLocaleLowerCase('ru-RU');
         const shortTitle = words.length > 1 && !['с', 'со', 'в', 'во', 'на', 'к', 'ко', 'у', 'от', 'до', 'из', 'за', 'по', 'для'].includes(second)
           ? `${words[0]} ${words[1]}`
