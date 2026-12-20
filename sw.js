@@ -1,7 +1,7 @@
-const CACHE='life-rpg-v2';
+const CACHE='life-rpg-v3';
 const FILES=[
   './','./index.html','./css/style.css','./js/app.js','./js/db.js','./js/data.js',
-  './js/core/date.js','./js/services/database.js','./js/modules/quests/activity-ledger.js',
+  './js/core/date.js','./js/services/database.js','./js/modules/quests/activity-ledger.js','./js/modules/calendar/calendar.js',
   './manifest.json','./assets/icon.svg'
 ];
 self.addEventListener('install',event=>{
