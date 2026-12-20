@@ -239,21 +239,24 @@
 }
 
 
-/* Keep the month-picker action compact and aligned to the right */
+/* Place the compact month-picker action directly under the year field */
 #calendar-month-picker #calendar-picker-apply{
+  grid-column:2;
   justify-self:end;
+  align-self:start;
   width:max-content;
   min-width:76px;
   max-width:92px;
   min-height:30px;
   height:30px;
-  margin-right:4px;
+  margin:0 4px 0 0;
   padding:4px 9px;
   font-size:10px;
   line-height:1;
 }
 @media(max-width:420px){
   #calendar-month-picker #calendar-picker-apply{
+    grid-column:2;
     justify-self:end;
     min-width:72px;
     max-width:84px;
