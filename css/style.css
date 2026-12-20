@@ -1034,4 +1034,4 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 
 
 /* Add breathing room between today's completed-ring count and its slash. */
-#page-home .home-summary-grid>.home-activity-card .day-number span{margin-left:7px;}
+#page-home .home-summary-grid>.home-activity-card .day-number span{margin-left:3.5px;}
