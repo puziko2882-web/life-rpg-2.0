@@ -57,3 +57,13 @@
 /* Per-event calendar chip colors */
 .calendar-event-chip{background:color-mix(in srgb,var(--event-color,#65d7c5) 18%,var(--panel));color:var(--event-color,#65d7c5);border:1px solid color-mix(in srgb,var(--event-color,#65d7c5) 35%,transparent)}
 .calendar-form input[type="color"]{width:58px;height:38px;padding:3px;cursor:pointer;border-radius:8px}
+
+
+/* Clearly visible, touch-friendly event color picker */
+.calendar-form .calendar-color-field{margin:4px 0 16px}
+.calendar-form .calendar-color-control{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px}
+.calendar-form .calendar-color-control input[type="color"]{appearance:none;-webkit-appearance:none;display:block;flex:0 0 64px;width:64px;height:42px;min-height:42px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer}
+.calendar-form .calendar-color-control input[type="color"]::-webkit-color-swatch-wrapper{padding:2px}
+.calendar-form .calendar-color-control input[type="color"]::-webkit-color-swatch{border:0;border-radius:5px}
+.calendar-form .calendar-color-control input[type="color"]::-moz-color-swatch{border:0;border-radius:5px}
+.calendar-form .calendar-color-control span{font-size:11px;line-height:1.4;color:var(--muted)}
