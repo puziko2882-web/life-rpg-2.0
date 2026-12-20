@@ -237,3 +237,30 @@
   .calendar-picker-field select{width:100%;min-width:0}
   #calendar-picker-apply{justify-self:center;width:auto;min-width:104px;max-width:128px;padding:6px 12px;font-size:12px}
 }
+
+
+/* Keep the month-picker action compact and aligned to the right */
+#calendar-month-picker #calendar-picker-apply{
+  justify-self:end;
+  width:max-content;
+  min-width:76px;
+  max-width:92px;
+  min-height:30px;
+  height:30px;
+  margin-right:4px;
+  padding:4px 9px;
+  font-size:10px;
+  line-height:1;
+}
+@media(max-width:420px){
+  #calendar-month-picker #calendar-picker-apply{
+    justify-self:end;
+    min-width:72px;
+    max-width:84px;
+    height:28px;
+    min-height:28px;
+    margin-right:2px;
+    padding:3px 7px;
+    font-size:9px;
+  }
+}
