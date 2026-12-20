@@ -85,3 +85,11 @@
 .calendar-date-time-grid .field{min-width:0;margin-bottom:12px}
 .calendar-date-time-grid input[type="date"],.calendar-date-time-grid input[type="time"]{width:100%;min-width:0;min-height:40px;height:40px;padding:7px 9px;font-size:12px;border-radius:8px}
 @media(max-width:390px){.calendar-date-time-grid{gap:7px}.calendar-date-time-grid input[type="date"],.calendar-date-time-grid input[type="time"]{font-size:11px;padding:6px 5px}}
+
+
+/* Boxy, side-by-side date and time controls */
+.calendar-date-time-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+.calendar-date-time-grid .field{min-width:0;margin-bottom:10px;gap:5px}
+.calendar-date-time-grid .field label{font-size:9px;letter-spacing:.2px}
+.calendar-date-time-grid input[type="date"],.calendar-date-time-grid input[type="time"]{display:block;width:100%;min-width:0;height:42px;min-height:42px;padding:5px 7px;border-radius:6px;font-size:11px;line-height:1.2}
+@media(max-width:390px){.calendar-date-time-grid{grid-template-columns:1fr 1fr;gap:6px}.calendar-date-time-grid .field{margin-bottom:8px}.calendar-date-time-grid input[type="date"],.calendar-date-time-grid input[type="time"]{height:40px;min-height:40px;padding:4px 5px;font-size:10px;border-radius:5px}}
