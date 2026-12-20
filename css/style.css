@@ -776,10 +776,23 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 #page-home .home-diary-prompt .diary-prompt{padding-top:0}
 
 
-/* Home finance overview is a single navigation target */
-#page-home .home-finance-card{cursor:pointer;transition:border-color .2s,transform .2s}
-#page-home .home-finance-card:hover,#page-home .home-finance-card:focus-visible{border-color:var(--accent);outline:none}
-#page-home .home-finance-card:focus-visible{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 28%,transparent)}
+/* Home overview cards share the same interactive outline */
+#page-home .home-finance-card,
+#page-home .home-activity-card{
+  cursor:pointer;
+  transition:border-color .2s,transform .2s;
+}
+#page-home .home-finance-card:hover,
+#page-home .home-finance-card:focus-visible,
+#page-home .home-activity-card:hover,
+#page-home .home-activity-card:focus-visible{
+  border-color:var(--accent);
+  outline:none;
+}
+#page-home .home-finance-card:focus-visible,
+#page-home .home-activity-card:focus-visible{
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 28%,transparent);
+}
 
 
 /* Compact home overview cards */
@@ -833,18 +846,4 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 }
 
 
-/* Clickable activity overview card: match finance-card feedback on desktop */
-@media (hover:hover) and (pointer:fine){
-  #page-home .home-activity-card{
-    cursor:pointer;
-    transition:border-color .2s,transform .2s;
-  }
-  #page-home .home-activity-card:hover{
-    border-color:var(--accent);
-    outline:none;
-  }
-}
-#page-home .home-activity-card:focus-visible{
-  outline:none;
-  box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 28%,transparent);
-}
+
