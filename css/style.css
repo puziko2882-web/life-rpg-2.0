@@ -774,3 +774,9 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   padding-bottom:14px;
 }
 #page-home .home-diary-prompt .diary-prompt{padding-top:0}
+
+
+/* Home finance overview is a single navigation target */
+#page-home .home-finance-card{cursor:pointer;transition:border-color .2s,transform .2s}
+#page-home .home-finance-card:hover,#page-home .home-finance-card:focus-visible{border-color:var(--accent);outline:none}
+#page-home .home-finance-card:focus-visible{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 28%,transparent)}
