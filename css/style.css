@@ -1009,3 +1009,21 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
     margin-bottom:15px!important;
   }
 }
+
+
+/* Force a clear, physical gap between the activity count and its caption. */
+#page-home .home-summary-grid>.home-activity-card #day-rings-count{
+  transform:translateY(-12px)!important;
+  margin-bottom:0!important;
+}
+#page-home .home-summary-grid>.home-activity-card #day-rings-count+p{
+  margin-top:20px!important;
+}
+@media(max-width:760px){
+  #page-home .home-summary-grid>.home-activity-card #day-rings-count{
+    transform:translateY(-10px)!important;
+  }
+  #page-home .home-summary-grid>.home-activity-card #day-rings-count+p{
+    margin-top:17px!important;
+  }
+}
