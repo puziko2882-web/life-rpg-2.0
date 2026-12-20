@@ -30,3 +30,16 @@
   .calendar-day{min-height:116px;padding:8px 3px}
   .calendar-event-chip{font-size:8px;padding:4px 2px}
 }
+
+
+/* Wider calendar columns on small screens; scroll the week as one aligned strip */
+.calendar-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.calendar-weekdays,.calendar-grid{width:100%;min-width:0}
+@media(max-width:760px){
+  .calendar-scroll{padding-bottom:6px}
+  .calendar-weekdays,.calendar-grid{width:700px;min-width:700px}
+  .calendar-weekdays,.calendar-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+}
+@media(max-width:390px){
+  .calendar-weekdays,.calendar-grid{width:700px;min-width:700px}
+}
