@@ -12,6 +12,13 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
   if (!root) return;
   const state = { events: [], month: parseDate(today()), selected: today(), editing: null };
   const form = $('#calendar-form', root);
+  const timeInput = $('#calendar-time', root);
+  const timeControl = timeInput?.closest('.calendar-time-control');
+  function syncTimePlaceholder() {
+    if (timeControl && timeInput) timeControl.classList.toggle('is-empty', !timeInput.value);
+  }
+  timeInput?.addEventListener('input', syncTimePlaceholder);
+  timeInput?.addEventListener('change', syncTimePlaceholder);
 
   function eventsForDay(key) {
     return state.events.filter(event => event.date === key).sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
@@ -71,6 +78,7 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
   function resetForm() {
     state.editing = null;
     form.reset();
+    syncTimePlaceholder();
     form.elements.id.value = '';
     form.elements.date.value = state.selected;
     $('#calendar-editor-title', root).textContent = 'Добавить событие';
@@ -83,6 +91,7 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
     form.elements.title.value = event?.title || '';
     form.elements.date.value = event?.date || state.selected;
     form.elements.time.value = event?.time || '';
+    syncTimePlaceholder();
     form.elements.description.value = event?.description || '';
     form.elements.color.value = safeEventColor(event?.color);
     $('#calendar-editor-title', root).textContent = event ? 'Изменить событие' : 'Добавить событие';
