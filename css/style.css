@@ -776,18 +776,19 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 #page-home .home-diary-prompt .diary-prompt{padding-top:0}
 
 
-/* Home overview cards share the same interactive outline */
+/* Home overview cards use an identical, high-contrast interactive outline */
 #page-home .home-finance-card,
 #page-home .home-activity-card{
   cursor:pointer;
-  transition:border-color .2s,transform .2s;
+  transition:border-color .2s,box-shadow .2s,transform .2s;
 }
 #page-home .home-finance-card:hover,
 #page-home .home-finance-card:focus-visible,
 #page-home .home-activity-card:hover,
 #page-home .home-activity-card:focus-visible{
-  border-color:var(--accent);
-  outline:none;
+  border-color:var(--accent)!important;
+  outline:2px solid color-mix(in srgb,var(--accent) 32%,transparent)!important;
+  outline-offset:0;
 }
 #page-home .home-finance-card:focus-visible,
 #page-home .home-activity-card:focus-visible{
