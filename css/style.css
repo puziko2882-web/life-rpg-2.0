@@ -1070,3 +1070,15 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   .home-brand-name{font-size:18px;}
   .home-brand #today-label{font-size:7.5px;letter-spacing:1px;}
 }
+
+
+/* Desktop sidebar: allow the full navigation and utility area to scroll independently. */
+@media(min-width:761px){
+  .sidebar{
+    height:100vh;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scrollbar-width:thin;
+    scrollbar-color:var(--muted) transparent;
+  }
+}
