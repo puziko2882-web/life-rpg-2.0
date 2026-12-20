@@ -141,11 +141,6 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
   });
 
   form.addEventListener('submit', saveEvent);
-  $('#calendar-cancel', root).addEventListener('click', resetForm);
-  $('#calendar-add', root).addEventListener('click', () => openForm());
-  $('#calendar-prev', root).addEventListener('click', () => { state.month = new Date(state.month.getFullYear(), state.month.getMonth() - 1, 1); renderGrid(); });
-  $('#calendar-next', root).addEventListener('click', () => { state.month = new Date(state.month.getFullYear(), state.month.getMonth() + 1, 1); renderGrid(); });
-  $('#calendar-today', root).addEventListener('click', () => { state.selected = today(); state.month = parseDate(today()); resetForm(); render(); });
 
   all('calendarEvents').then(events => { state.events = events; render(); }).catch(error => { console.error('Calendar load failed', error); toast('Не удалось загрузить календарь'); });
   resetForm();
