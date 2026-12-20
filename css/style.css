@@ -173,6 +173,9 @@
 
 /* Direct month and year navigation in the calendar */
 .calendar-month-trigger{
+  min-width:170px;
+  text-align:center;
+  font-size:16px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -225,6 +228,9 @@
 }
 #calendar-picker-year{min-width:100px}
 #calendar-picker-apply{min-height:40px;padding:8px 16px}
+@media(max-width:760px){
+  .calendar-month-trigger{min-width:135px;font-size:14px}
+}
 @media(max-width:420px){
   .calendar-month-picker{gap:8px;padding:10px}
   .calendar-picker-field{flex:1}
