@@ -1121,3 +1121,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 .home-focus-task.done .task-info small,.home-focus-task.done .task-xp{opacity:.55;}
 .focus-all-btn{border:1px solid var(--accent);border-radius:9px;padding:7px 11px;background:color-mix(in srgb,var(--accent) 7%,transparent);color:var(--accent);font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s;}
 .focus-all-btn:hover{background:color-mix(in srgb,var(--accent) 16%,transparent);border-color:var(--accent2);}
+
+/* Keep the Daily Focus action visible and neatly aligned on narrow screens. */
+@media(max-width:760px){.card-head{align-items:center;}.card-head .focus-all-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:8px 10px;font-size:10px;}}
