@@ -23,7 +23,7 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
       <label class="calendar-picker-field">Год
         <select id="calendar-picker-year"></select>
       </label>
-      <button type="button" class="primary-btn" id="calendar-picker-apply">Перейти</button>
+      <div class="calendar-picker-action"><button type="button" class="primary-btn" id="calendar-picker-apply">Перейти</button></div>
     </div>`);
   const timeInput = $('#calendar-time', root);
   const timeControl = timeInput?.closest('.calendar-time-control');
