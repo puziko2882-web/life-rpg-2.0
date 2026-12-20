@@ -700,3 +700,36 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 /* Character settings: destructive action is visually distinct but contained in the character modal. */
 .reset-progress-btn{width:100%;padding:11px 13px;border-color:color-mix(in srgb,var(--pink) 42%,var(--line));color:var(--pink);text-align:center}
 .reset-progress-btn:hover{background:color-mix(in srgb,var(--pink) 9%,transparent);border-color:var(--pink)}
+
+
+/* Keep calendar date and time fields exactly the same size */
+#calendar-form .calendar-date-time-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:24px;
+  width:100%;
+}
+#calendar-form .calendar-date-time-grid>.field,
+#calendar-form .calendar-date-time-grid>.field>input[type="date"],
+#calendar-form .calendar-date-time-grid .calendar-time-control{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+#calendar-form .calendar-date-time-grid>.field>input[type="date"],
+#calendar-form .calendar-date-time-grid .calendar-time-control,
+#calendar-form .calendar-date-time-grid .calendar-time-control>input[type="time"]{
+  height:48px;
+  min-height:48px;
+  max-height:48px;
+}
+#calendar-form .calendar-date-time-grid .calendar-time-control>input[type="time"]{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+@media(max-width:390px){
+  #calendar-form .calendar-date-time-grid{column-gap:18px}
+}
