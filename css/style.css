@@ -759,15 +759,19 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 }
 
 
-/* Home summary cards: match the activity card tone and reduce vertical bulk */
-#page-home .home-summary-grid>section.card{
-  background:var(--panel2);
+/* Home overview cards: normalize surface styling for both article and section elements */
+#page-home .home-summary-grid>.home-activity-card,
+#page-home .home-summary-grid>.home-finance-card{
+  background:var(--panel2)!important;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
   padding-top:17px;
   padding-bottom:17px;
 }
-#page-home .home-summary-grid>section.card .card-head{margin-bottom:12px}
-#page-home .home-summary-grid>section.card .money-stats{margin-top:12px}
-#page-home .home-summary-grid>section.card .money-balance{margin-top:0}
+#page-home .home-summary-grid>.home-activity-card .card-head,
+#page-home .home-summary-grid>.home-finance-card .card-head{margin-bottom:12px}
+#page-home .home-summary-grid>.home-finance-card .money-stats{margin-top:12px}
+#page-home .home-summary-grid>.home-finance-card .money-balance{margin-top:0}
 #page-home .home-diary-prompt{
   background:var(--panel2);
   padding-top:14px;
