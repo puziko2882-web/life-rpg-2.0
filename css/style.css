@@ -112,3 +112,60 @@
  #calendar-form .calendar-form-actions{gap:7px}
  #calendar-form .calendar-form-actions button{padding:10px 9px;font-size:11px}
 }
+
+/* Equal-size date and time controls with a clearly visible gap */
+#calendar-form .calendar-date-time-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:24px;
+  row-gap:0;
+  align-items:start;
+  width:100%;
+}
+#calendar-form .calendar-date-time-grid>.field{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  width:100%;
+  min-width:0;
+  gap:7px;
+}
+#calendar-form .calendar-date-time-grid>.field>input[type="date"],
+#calendar-form .calendar-date-time-grid .calendar-time-control,
+#calendar-form .calendar-date-time-grid .calendar-time-control>input[type="time"]{
+  box-sizing:border-box;
+  display:block;
+  width:100%;
+  min-width:0;
+  height:48px;
+  min-height:48px;
+  max-height:48px;
+}
+#calendar-form .calendar-date-time-grid>.field>input[type="date"],
+#calendar-form .calendar-date-time-grid .calendar-time-control>input[type="time"]{
+  padding:0 8px;
+  text-align:center;
+  font-size:12px;
+  line-height:48px;
+  border-radius:8px;
+}
+#calendar-form .calendar-date-time-grid .calendar-time-control{
+  position:relative;
+  flex:0 0 48px;
+}
+#calendar-form .calendar-date-time-grid .calendar-time-control>input[type="time"]{
+  position:absolute;
+  inset:0;
+}
+#calendar-form .calendar-date-time-grid .calendar-time-placeholder{
+  font-size:12px;
+}
+@media(max-width:390px){
+  #calendar-form .calendar-date-time-grid{column-gap:18px}
+  #calendar-form .calendar-date-time-grid>.field>input[type="date"],
+  #calendar-form .calendar-date-time-grid .calendar-time-control>input[type="time"]{
+    padding:0 4px;
+    font-size:11px;
+  }
+}
