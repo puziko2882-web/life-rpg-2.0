@@ -78,6 +78,19 @@ export async function remove(store, id) {
   });
 }
 
+export async function clearStores(names) {
+  const unique = [...new Set(names)];
+  if (!unique.length || unique.some(name => !STORES.includes(name))) throw new TypeError('Unknown or empty store list');
+  const db = await openDB();
+  const tx = db.transaction(unique, 'readwrite');
+  for (const name of unique) tx.objectStore(name).clear();
+  await new Promise((resolve, reject) => {
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error('Clear transaction aborted'));
+  });
+}
+
 export async function clearAndRestore(data) {
   const db = await openDB();
   const tx = db.transaction(STORES, 'readwrite');
