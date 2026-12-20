@@ -1,26 +1,39 @@
-const CACHE='life-rpg-v25';
+const CACHE='life-rpg-v26';
 const FILES=[
   './','./index.html','./css/style.css','./js/app.js','./js/db.js','./js/data.js',
   './js/core/date.js','./js/services/database.js','./js/modules/quests/activity-ledger.js','./js/modules/calendar/calendar.js',
   './manifest.json','./assets/icon.svg'
 ];
+
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)));
   self.skipWaiting();
 });
+
 self.addEventListener('activate',event=>{
   event.waitUntil(caches.keys().then(keys=>Promise.all(
     keys.filter(key=>key!==CACHE).map(key=>caches.delete(key))
   )));
   self.clients.claim();
 });
+
 self.addEventListener('fetch',event=>{
   if(event.request.method!=='GET'||new URL(event.request.url).origin!==location.origin)return;
-  event.respondWith(caches.match(event.request).then(cached=>cached||fetch(event.request).then(response=>{
-    if(response.ok){
-      const copy=response.clone();
-      caches.open(CACHE).then(cache=>cache.put(event.request,copy));
+
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE);
+    try{
+      const response=await fetch(event.request,{cache:'no-cache'});
+      if(response.ok) await cache.put(event.request,response.clone());
+      return response;
+    }catch(error){
+      const cached=await cache.match(event.request);
+      if(cached) return cached;
+      if(event.request.mode==='navigate'){
+        const fallback=await cache.match('./index.html');
+        if(fallback) return fallback;
+      }
+      throw error;
     }
-    return response;
-  })));
+  })());
 });
