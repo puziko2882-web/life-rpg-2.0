@@ -1027,3 +1027,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
     margin-top:17px!important;
   }
 }
+
+
+/* Keep the life-spheres heading free of the all-statistics shortcut. */
+#page-home .section-heading:has(h2) > button[data-go="statistics"]{display:none!important;}
