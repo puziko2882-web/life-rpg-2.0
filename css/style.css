@@ -1115,3 +1115,9 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
     margin-top: 18px;
   }
 }
+
+/* Daily focus tasks: completed items stay visible with a clear strikethrough. */
+.home-focus-task.done .task-info b{text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.62;}
+.home-focus-task.done .task-info small,.home-focus-task.done .task-xp{opacity:.55;}
+.focus-all-btn{border:1px solid var(--accent);border-radius:9px;padding:7px 11px;background:color-mix(in srgb,var(--accent) 7%,transparent);color:var(--accent);font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s;}
+.focus-all-btn:hover{background:color-mix(in srgb,var(--accent) 16%,transparent);border-color:var(--accent2);}
