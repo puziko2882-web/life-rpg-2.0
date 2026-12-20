@@ -1141,3 +1141,21 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 .home-quest-group-head b{font-size:11px;font-weight:750;color:var(--text);}
 .home-quest-group-head span{font-size:9px;color:var(--muted);text-align:right;}
 .home-quest-empty{margin:8px 0 2px;color:var(--muted);font-size:10px;line-height:1.5;}
+
+
+/* Home calendar card: today's date and the complete daily agenda. */
+.home-calendar-card{margin-top:0;cursor:pointer;transition:border-color .18s,transform .18s,background .18s;}
+.home-calendar-card:hover,.home-calendar-card:focus-visible{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));outline:none;}
+.home-calendar-card:active{transform:translateY(1px);}
+.home-calendar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.home-calendar-head h3{margin-top:5px;}
+.home-calendar-arrow{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-size:16px;}
+.home-calendar-date{margin-top:13px;color:var(--text);font:700 15px Manrope,sans-serif;text-transform:capitalize;}
+.home-calendar-events{display:grid;gap:8px;margin-top:13px;}
+.home-calendar-event{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;background:var(--panel2);min-width:0;}
+.home-calendar-event-time{font-size:10px;color:var(--accent2);font-weight:700;white-space:nowrap;}
+.home-calendar-event-title{font-size:11px;line-height:1.4;min-width:0;overflow-wrap:anywhere;}
+.home-calendar-event-status{font-size:9px;color:var(--muted);white-space:nowrap;}
+.home-calendar-event.done .home-calendar-event-title{text-decoration:line-through;opacity:.55;}
+.home-calendar-empty{margin:0;color:var(--muted);font-size:11px;line-height:1.5;}
+@media(max-width:760px){.home-calendar-card{padding:16px;}.home-calendar-date{font-size:14px;}.home-calendar-event{grid-template-columns:55px minmax(0,1fr) auto;gap:8px;padding:9px;}}
