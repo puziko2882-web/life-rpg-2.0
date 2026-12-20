@@ -67,3 +67,14 @@
 .calendar-form .calendar-color-control input[type="color"]::-webkit-color-swatch{border:0;border-radius:5px}
 .calendar-form .calendar-color-control input[type="color"]::-moz-color-swatch{border:0;border-radius:5px}
 .calendar-form .calendar-color-control span{font-size:11px;line-height:1.4;color:var(--muted)}
+
+
+/* Compact color picker aligned with the event title */
+.calendar-title-row{display:flex;align-items:stretch;gap:10px;min-width:0}
+.calendar-title-row>input{flex:1;min-width:0}
+.calendar-color-inline{display:flex;flex:0 0 48px;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.calendar-color-inline input[type="color"]{appearance:none;-webkit-appearance:none;display:block;width:34px;height:30px;min-height:30px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);cursor:pointer}
+.calendar-color-inline input[type="color"]::-webkit-color-swatch-wrapper{padding:1px}
+.calendar-color-inline input[type="color"]::-webkit-color-swatch{border:0;border-radius:5px}
+.calendar-color-inline input[type="color"]::-moz-color-swatch{border:0;border-radius:5px}
+.calendar-color-inline label{font-size:10px;color:var(--muted);font-weight:600;line-height:1}
