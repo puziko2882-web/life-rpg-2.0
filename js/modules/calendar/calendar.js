@@ -12,8 +12,60 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
   if (!root) return;
   const state = { events: [], month: parseDate(today()), selected: today(), editing: null };
   const form = $('#calendar-form', root);
+  const toolbar = $('.calendar-toolbar', root);
+  toolbar?.insertAdjacentHTML('afterend', `
+    <div class="calendar-month-picker" id="calendar-month-picker" hidden>
+      <label class="calendar-picker-field">Месяц
+        <select id="calendar-picker-month">
+          ${Array.from({ length: 12 }, (_, month) => `<option value="${month}">${new Date(2024, month, 1).toLocaleDateString('ru-RU', { month: 'long' })}</option>`).join('')}
+        </select>
+      </label>
+      <label class="calendar-picker-field">Год
+        <select id="calendar-picker-year"></select>
+      </label>
+      <button type="button" class="primary-btn" id="calendar-picker-apply">Перейти</button>
+    </div>`);
   const timeInput = $('#calendar-time', root);
   const timeControl = timeInput?.closest('.calendar-time-control');
+  function closeMonthPicker() {
+    const picker = $('#calendar-month-picker', root);
+    const trigger = $('#calendar-month-label', root);
+    if (picker) picker.hidden = true;
+    trigger?.setAttribute('aria-expanded', 'false');
+  }
+
+  function openMonthPicker() {
+    const picker = $('#calendar-month-picker', root);
+    const trigger = $('#calendar-month-label', root);
+    const monthSelect = $('#calendar-picker-month', root);
+    const yearSelect = $('#calendar-picker-year', root);
+    if (!picker || !monthSelect || !yearSelect) return;
+    const currentYear = state.month.getFullYear();
+    const startYear = Math.min(1970, currentYear - 20);
+    const endYear = Math.max(2100, currentYear + 20);
+    yearSelect.innerHTML = Array.from({ length: endYear - startYear + 1 }, (_, index) => {
+      const year = startYear + index;
+      return `<option value="${year}">${year}</option>`;
+    }).join('');
+    monthSelect.value = String(state.month.getMonth());
+    yearSelect.value = String(currentYear);
+    picker.hidden = false;
+    trigger?.setAttribute('aria-expanded', 'true');
+  }
+
+  function applyMonthPicker() {
+    const month = Number($('#calendar-picker-month', root)?.value);
+    const year = Number($('#calendar-picker-year', root)?.value);
+    if (!Number.isInteger(month) || month < 0 || month > 11 || !Number.isInteger(year)) return;
+    const currentDay = parseDate(state.selected).getDate();
+    const lastDay = new Date(year, month + 1, 0).getDate();
+    state.month = new Date(year, month, 1);
+    state.selected = dateKey(new Date(year, month, Math.min(currentDay, lastDay)));
+    closeMonthPicker();
+    resetForm();
+    render();
+  }
+
   function syncTimePlaceholder() {
     if (timeControl && timeInput) timeControl.classList.toggle('is-empty', !timeInput.value);
   }
@@ -130,13 +182,21 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
 
   root.addEventListener('click', async event => {
     const target = event.target.closest('button');
+    if (target?.id === 'calendar-month-label') {
+      const picker = $('#calendar-month-picker', root);
+      if (picker?.hidden) openMonthPicker(); else closeMonthPicker();
+      return;
+    }
+    if (target?.id === 'calendar-picker-apply') { applyMonthPicker(); return; }
     if (!target) return;
     if (target.id === 'calendar-prev' || target.id === 'calendar-next') {
+      closeMonthPicker();
       state.month = new Date(state.month.getFullYear(), state.month.getMonth() + (target.id === 'calendar-next' ? 1 : -1), 1);
       renderGrid();
       return;
     }
     if (target.id === 'calendar-today') {
+      closeMonthPicker();
       state.selected = today(); state.month = parseDate(today()); resetForm(); render(); return;
     }
     if (target.id === 'calendar-add') { openForm(); return; }
