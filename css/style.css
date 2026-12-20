@@ -1087,7 +1087,23 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
     overscroll-behavior-y: contain;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+  .sidebar:hover {
     scrollbar-color: var(--muted) transparent;
+  }
+  .sidebar::-webkit-scrollbar {
+    width: 7px;
+  }
+  .sidebar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .sidebar::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 999px;
+  }
+  .sidebar:hover::-webkit-scrollbar-thumb {
+    background: var(--muted);
   }
   .sidebar > .brand,
   .sidebar > .nav-label,
