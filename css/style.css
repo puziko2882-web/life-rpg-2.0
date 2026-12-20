@@ -1127,3 +1127,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 
 /* Keep quest checkmarks centered in both empty and completed states. */
 .task-check{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1;padding:0;vertical-align:middle;}
+
+
+/* Give the self-care reminder its own breathing room below Daily Focus. */
+#page-home .home-diary-prompt{margin-top:24px;}
+@media(max-width:760px){#page-home .home-diary-prompt{margin-top:20px;}}
