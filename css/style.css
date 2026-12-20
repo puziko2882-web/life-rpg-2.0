@@ -1124,3 +1124,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 
 /* Keep the Daily Focus action visible and neatly aligned on narrow screens. */
 @media(max-width:760px){.card-head{align-items:center;}.card-head .focus-all-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:8px 10px;font-size:10px;}}
+
+/* Keep quest checkmarks centered in both empty and completed states. */
+.task-check{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1;padding:0;vertical-align:middle;}
