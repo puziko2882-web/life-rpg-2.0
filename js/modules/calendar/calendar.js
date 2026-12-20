@@ -30,7 +30,16 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
       const inMonth = dayNumber >= 1 && dayNumber <= daysInMonth;
       const dayEvents = eventsForDay(key);
       const classes = ['calendar-day', inMonth ? '' : 'outside', key === state.selected ? 'selected' : '', key === today() ? 'today' : ''].filter(Boolean).join(' ');
-      return `<button type="button" class="${classes}" data-calendar-day="${key}" aria-label="${longDate(key)}, событий: ${dayEvents.length}" aria-pressed="${key === state.selected}"><span class="calendar-day-number">${date.getDate()}</span><span class="calendar-day-dots">${dayEvents.slice(0, 4).map(() => '<i></i>').join('')}</span>${dayEvents.length ? `<span class="calendar-day-count">${dayEvents.length} ${dayEvents.length === 1 ? 'событие' : dayEvents.length < 5 ? 'события' : 'событий'}</span>` : ''}</button>`;
+      const eventLabels = dayEvents.slice(0, 2).map(event => {
+        const words = String(event.title || '').trim().split(/\\s+/).filter(Boolean);
+        const second = (words[1] || '').toLocaleLowerCase('ru-RU');
+        const shortTitle = words.length > 1 && !['с', 'со', 'в', 'во', 'на', 'к', 'ко', 'у', 'от', 'до', 'из', 'за', 'по', 'для'].includes(second)
+          ? `${words[0]} ${words[1]}`
+          : (words[0] || 'Событие');
+        return `<span class="calendar-event-chip${event.done ? ' done' : ''}" title="${escapeHTML(event.title)}">${escapeHTML(shortTitle.length > 17 ? shortTitle.slice(0, 16) + '…' : shortTitle)}</span>`;
+      }).join('');
+      const moreEvents = dayEvents.length > 2 ? `<span class="calendar-day-more">+${dayEvents.length - 2}</span>` : '';
+      return `<button type="button" class="${classes}" data-calendar-day="${key}" aria-label="${longDate(key)}, событий: ${dayEvents.length}" aria-pressed="${key === state.selected}"><span class="calendar-day-number">${date.getDate()}</span><span class="calendar-day-events">${eventLabels}${moreEvents}</span></button>`;
     }).join('');
   }
 
