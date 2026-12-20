@@ -125,7 +125,23 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
       </article>`).join('') : '<div class="empty-state">На этот день пока ничего не запланировано. Можно оставить его свободным или добавить событие.</div>';
   }
 
-  function render() { renderGrid(); renderAgenda(); }
+  function renderHomeAgenda() {
+    const date = today();
+    const dateLabel = parseDate(date).toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const dateNode = $('#home-calendar-date');
+    const eventsNode = $('#home-calendar-events');
+    if (!dateNode || !eventsNode) return;
+    dateNode.textContent = dateLabel;
+    const events = eventsForDay(date);
+    eventsNode.innerHTML = events.length ? events.map(event => `
+      <div class="home-calendar-event${event.done ? ' done' : ''}">
+        <span class="home-calendar-event-time">${event.time ? escapeHTML(event.time) : 'Весь день'}</span>
+        <span class="home-calendar-event-title">${escapeHTML(event.title)}</span>
+        ${event.done ? '<span class="home-calendar-event-status">Готово</span>' : ''}
+      </div>`).join('') : '<p class="home-calendar-empty">На сегодня пока нет запланированных событий.</p>';
+  }
+
+  function render() { renderGrid(); renderAgenda(); renderHomeAgenda(); }
 
   function resetForm() {
     state.editing = null;
