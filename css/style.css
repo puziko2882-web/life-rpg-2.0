@@ -1251,7 +1251,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   background:color-mix(in srgb,var(--home-event-color,var(--accent2)) 13%,var(--panel2));
 }
 #page-home .home-calendar-event-time{color:var(--home-event-color,var(--accent2));}
-#page-home .home-calendar-event-title{ text-decoration-color:var(--home-event-color,var(--accent2)); }
+#page-home .home-calendar-event.done .home-calendar-event-title{ text-decoration-color:#fff; }
 
 
 /* Home calendar: compact date tile and simplified footer */
@@ -1594,7 +1594,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 .calendar-event.done .calendar-event-title,
 .home-calendar-event.done .home-calendar-event-title{
   text-decoration-line:line-through;
-  text-decoration-thickness:2.5px;
+  text-decoration-thickness:2px;
   text-decoration-color:#fff;
   text-decoration-skip-ink:none;
   opacity:1;
@@ -1602,7 +1602,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 .calendar-event-chip.done{
   opacity:.82;
   text-decoration-line:line-through;
-  text-decoration-thickness:2px;
+  text-decoration-thickness:1.5px;
   text-decoration-color:#fff;
   text-decoration-skip-ink:none;
 }
