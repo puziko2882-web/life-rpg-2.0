@@ -1583,3 +1583,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 #home-quests .home-quest-scroll::-webkit-scrollbar{width:5px;}
 #home-quests .home-quest-scroll::-webkit-scrollbar-track{background:transparent;}
 #home-quests .home-quest-scroll::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--muted) 55%,transparent);border-radius:999px;}
+
+
+/* Center and enlarge the empty state in the personal daily-quests list. */
+#home-quests .personal-quest-group .home-quest-empty{display:grid;place-items:center;min-height:100%;margin:0;padding:12px;text-align:center;font-size:13px;line-height:1.6;}
