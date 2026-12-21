@@ -1656,3 +1656,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
     padding:0 4px 0 0;
   }
 }
+
+/* Goal money controls */
+.goal-actions{display:flex;flex-direction:column;gap:5px;flex:0 0 auto;}
+.goal-actions .small-btn{width:30px;height:28px;padding:0;display:grid;place-items:center;font-size:16px;line-height:1;}
+.goal-actions .small-btn:disabled{opacity:.35;cursor:not-allowed;}
