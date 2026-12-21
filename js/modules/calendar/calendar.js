@@ -130,12 +130,14 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
     const dateObject = parseDate(date);
     const dayNode = $('#home-calendar-day-number');
     const weekdayNode = $('#home-calendar-weekday');
+    const monthNode = $('#home-calendar-month');
     const eventsNode = $('#home-calendar-events');
     const countNode = $('#home-calendar-count');
     if (!dayNode || !weekdayNode || !eventsNode) return;
     const weekdays = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
     dayNode.textContent = dateObject.getDate();
     weekdayNode.textContent = weekdays[dateObject.getDay()];
+    if (monthNode) monthNode.textContent = dateObject.toLocaleDateString('ru-RU', { month: 'long' });
     const events = eventsForDay(date);
     if (countNode) countNode.textContent = `Всего планов: ${events.length}`;
     eventsNode.innerHTML = events.length ? events.map(event => `
