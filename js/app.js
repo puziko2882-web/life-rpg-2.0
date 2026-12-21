@@ -2,7 +2,7 @@ import {all,put,putMany,remove,get,clearAndRestore,clearStores} from './db.js';
 import {SPHERES,STARTER_QUESTS,ACHIEVEMENTS,PROMPTS} from './data.js?v=41';
 import {QUEST_LIBRARY,QUEST_LIBRARY_VERSION} from './quest-library.js?v=1';
 import {localDateKey,formatLocalDate} from './core/date.js';
-import {initCalendar} from './modules/calendar/calendar.js?v=62';
+import {initCalendar} from './modules/calendar/calendar.js?v=63';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], today=()=>localDateKey(), uid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()), money=n=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(n||0), dateLabel=d=>formatLocalDate(d);
 const questFolderLimits={};
 let state={profile:{name:'Игрок',xp:0,level:1,theme:localStorage.getItem('life-theme')||'dark'},quests:[],transactions:[],entries:[],goals:[],activity:[],unlocked:[],filter:'all',prompt:0,charts:[]};
