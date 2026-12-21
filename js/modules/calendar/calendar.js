@@ -73,7 +73,7 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
   timeInput?.addEventListener('change', syncTimePlaceholder);
 
   function eventsForDay(key) {
-    return state.events.filter(event => event.date === key).sort((a, b) => Number(b.priority === 'high') - Number(a.priority === 'high') || (a.time || '99:99').localeCompare(b.time || '99:99'));
+    return state.events.filter(event => event.date === key).sort((a, b) => Number(Boolean(a.done)) - Number(Boolean(b.done)) || Number(b.priority === 'high') - Number(a.priority === 'high') || (a.time || '99:99').localeCompare(b.time || '99:99'));
   }
 
   function renderGrid() {
