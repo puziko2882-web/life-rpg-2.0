@@ -1715,8 +1715,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 .finance-donut-heading>small{font-size:10px;color:var(--muted);white-space:nowrap;}
 .finance-donut-content{display:grid;grid-template-columns:minmax(110px,.8fr) minmax(0,1.2fr);align-items:center;gap:13px;}
 .finance-donut-wrap{position:relative;width:100%;max-width:190px;justify-self:center;aspect-ratio:1;}
-.finance-donut-wrap canvas{width:100%!important;height:100%!important;}
-.finance-donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;padding:22%;}
+.finance-donut-wrap canvas{position:relative;z-index:2;width:100%!important;height:100%!important;}
+.finance-donut-center{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;padding:22%;}
 .finance-donut-center small{font-size:8px;color:var(--muted);letter-spacing:.1em;}
 .finance-donut-center b{font-size:clamp(11px,1.5vw,16px);line-height:1.25;text-align:center;overflow-wrap:anywhere;}
 .finance-donut-legend{display:grid;gap:8px;min-width:0;}
