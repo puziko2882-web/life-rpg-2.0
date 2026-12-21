@@ -1857,3 +1857,58 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   #page-home .home-goal-top b{font-size:11px;}
   #page-home .home-goal-meta{font-size:9px;}
 }
+
+
+/* Home goals card: fixed outer height, scroll only the goals list. */
+#page-home .home-goals-card{
+  height:260px;
+  min-height:260px;
+  max-height:260px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  cursor:default;
+  transition:none;
+}
+#page-home .home-goals-card:hover,
+#page-home .home-goals-card:focus-visible{
+  border-color:var(--line);
+  outline:none;
+  box-shadow:var(--shadow);
+}
+#page-home .home-goals-head{flex:none;margin-bottom:10px;}
+#page-home .home-goals-link{display:none;}
+#page-home .home-goals-content{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:var(--muted) transparent;
+  padding-right:4px;
+}
+#page-home .home-goals-list{display:flex;flex-direction:column;gap:0;}
+#page-home .home-goal-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+  padding:10px 2px;
+  border-bottom:1px solid var(--line);
+}
+#page-home .home-goal-item:last-child{border-bottom:0;}
+#page-home .home-goal-main{flex:1;min-width:0;}
+#page-home .home-goal-actions{flex-direction:row;gap:5px;}
+#page-home .home-goal-actions .small-btn{width:30px;height:28px;padding:0;display:grid;place-items:center;font-size:16px;line-height:1;}
+#page-home .home-goal-actions .small-btn:disabled{opacity:.35;cursor:not-allowed;}
+#page-home .home-goals-empty{padding:10px 0;}
+@media(max-width:760px){
+  #page-home .home-goals-card{height:260px;min-height:260px;max-height:260px;padding:13px 14px;}
+  #page-home .home-goals-head{margin-bottom:8px;}
+  #page-home .home-goals-content{padding-right:3px;}
+  #page-home .home-goal-item{gap:8px;padding:9px 1px;}
+  #page-home .home-goal-meta{gap:5px;flex-wrap:wrap;}
+  #page-home .home-goal-actions .small-btn{width:28px;height:27px;}
+}
