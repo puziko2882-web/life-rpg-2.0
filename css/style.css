@@ -1794,6 +1794,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   .finance-panel-buttons{display:grid;}
   .finance-panels{display:grid;}
   .finance-panels .calendar-panel-content[hidden]{display:none!important;}
-  .finance-statistics-card[hidden]{display:block!important;}
+  .finance-panels .finance-statistics-card[hidden]{display:block!important;}
   .finance-primary-panels{display:grid;}
 }
