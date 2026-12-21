@@ -1624,4 +1624,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 
 /* Monthly transaction history: independent scrolling for each column. */
 .transaction-column-list{display:block;height:340px;min-height:0;max-height:340px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:0 4px 0 0;}
+.transaction-income h4{color:var(--accent2);-webkit-text-stroke:.35px var(--accent2);}.transaction-expense h4{color:var(--pink);-webkit-text-stroke:.35px var(--pink);}
 .transaction-month-label{display:inline-block;margin-left:7px;color:var(--accent);font-size:.78em;font-weight:700;text-transform:lowercase;}
+
+/* Mobile transaction history: reliable touch scrolling and tap-to-edit. */
+@media(max-width:760px){.transaction-column-list{height:340px;min-height:340px;max-height:340px;overflow-y:scroll;overflow-x:hidden;position:relative;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;}.transaction-row{cursor:pointer;}.transaction-row:focus-visible{outline:1px solid var(--accent);outline-offset:2px;border-radius:6px;}}
