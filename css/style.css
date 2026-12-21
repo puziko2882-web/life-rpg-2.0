@@ -1971,3 +1971,62 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   #page-home .ring-card{padding:10px 4px;}
   #page-home .ring-visual{width:58px;height:58px;margin-bottom:7px;}
 }
+
+
+/* Spheres are read-only indicators; the same financial-goal card is used on both pages. */
+#page-home .ring-card,
+#page-home .ring-card:hover{
+  cursor:default;
+  transform:none;
+  border-color:var(--line);
+  background:var(--panel);
+}
+#page-finance .home-goals-card{
+  height:205px;
+  min-height:205px;
+  max-height:205px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  cursor:default!important;
+  transition:none;
+  margin:0 0 14px;
+  padding:15px 18px;
+}
+#page-finance .home-goals-card:hover,
+#page-finance .home-goals-card:focus,
+#page-finance .home-goals-card:focus-visible{
+  outline:none;
+  border-color:var(--line);
+  box-shadow:var(--shadow);
+  transform:none;
+}
+#page-finance .home-goals-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;margin-bottom:10px;}
+#page-finance .home-goals-head h3{margin-top:4px;font-size:15px;}
+#page-finance .home-goals-content{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:var(--muted) transparent;
+  padding-right:4px;
+}
+#page-finance .home-goals-list{display:flex;flex-direction:column;gap:0;}
+#page-finance .home-goal-item{display:flex;align-items:center;gap:12px;min-width:0;padding:10px 2px;border-bottom:1px solid var(--line);}
+#page-finance .home-goal-item:last-child{border-bottom:0;}
+#page-finance .home-goal-main{flex:1;min-width:0;}
+#page-finance .home-goal-actions{flex-direction:row;gap:5px;}
+#page-finance .home-goal-actions .small-btn{width:30px;height:28px;padding:0;display:grid;place-items:center;font-size:16px;line-height:1;cursor:pointer;}
+#page-finance .home-goal-actions .small-btn:disabled{opacity:.35;cursor:not-allowed;}
+#page-finance .home-goal-empty{padding:10px 0;}
+@media(max-width:760px){
+  #page-finance .home-goals-card{height:205px;min-height:205px;max-height:205px;padding:11px 12px;}
+  #page-finance .home-goals-head{margin-bottom:8px;}
+  #page-finance .home-goals-content{padding-right:3px;}
+  #page-finance .home-goal-item{gap:8px;padding:7px 1px;}
+  #page-finance .home-goal-meta{gap:5px;flex-wrap:wrap;}
+  #page-finance .home-goal-actions .small-btn{width:28px;height:27px;}
+}
