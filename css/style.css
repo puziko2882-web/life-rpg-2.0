@@ -1777,9 +1777,9 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 
 
 /* Collapsible finance sections, matching the calendar panels. */
-.finance-panel-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0 12px;}
+.finance-panel-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:460px;margin:15px auto 12px;}
 .finance-panels{display:grid;gap:12px;}
-@media(max-width:760px){.finance-panel-buttons{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 10px;}.finance-panel-buttons .calendar-panel-toggle{min-width:0;justify-content:center;gap:4px;padding:9px 6px;font-size:10px;}.finance-panel-buttons .calendar-panel-toggle span:first-child{min-width:0;overflow-wrap:anywhere;}.finance-panel-buttons .calendar-panel-chevron{font-size:13px;}}
+@media(max-width:760px){.finance-panel-buttons{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:460px;margin:12px auto 10px;}.finance-panel-buttons .calendar-panel-toggle{min-width:0;justify-content:center;gap:4px;padding:9px 6px;font-size:10px;}.finance-panel-buttons .calendar-panel-toggle span:first-child{min-width:0;overflow-wrap:anywhere;}.finance-panel-buttons .calendar-panel-chevron{font-size:13px;}}
 
 /* Desktop keeps the original open finance dashboard; mobile uses collapsible panels. */
 @media(min-width:761px){

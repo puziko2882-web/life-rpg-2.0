@@ -1,6 +1,6 @@
-const CACHE='life-rpg-v119';
+const CACHE='life-rpg-v120';
 const FILES=[
-  './','./index.html','./css/style.css?v=103','./js/app.js?v=95','./js/db.js','./js/data.js?v=41','./js/quest-library.js?v=1',
+  './','./index.html','./css/style.css?v=104','./js/app.js?v=95','./js/db.js','./js/data.js?v=41','./js/quest-library.js?v=1',
   './js/core/date.js','./js/services/database.js','./js/modules/quests/activity-ledger.js','./js/modules/calendar/calendar.js?v=62',
   './manifest.json','./assets/icon.svg'
 ];
