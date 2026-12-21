@@ -1802,10 +1802,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 .finance-goals-card{padding:15px 18px;margin:0 0 14px;}
 .finance-goals-card .card-head{margin-bottom:10px;}
 .finance-goals-card .card-head h3{margin-top:3px;}
-.finance-goals-card .task-list{gap:7px;}
+.finance-goals-card .task-list{gap:7px;height:220px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-right:5px;align-content:start;scrollbar-width:thin;scrollbar-color:var(--muted) transparent;}
 .finance-goals-card .goal-card{padding:10px 12px;border-radius:11px;}
 @media(max-width:760px){
-  .finance-goals-card{padding:12px;margin-bottom:11px;}
-  .finance-goals-card .card-head{margin-bottom:8px;}
-  .finance-goals-card .goal-card{padding:9px 10px;}
+  .finance-goals-card{padding:10px;margin-bottom:11px;}
+  .finance-goals-card .card-head{margin-bottom:7px;}
+  .finance-goals-card .task-list{height:155px;gap:6px;padding-right:4px;}
+  .finance-goals-card .goal-card{padding:8px 9px;border-radius:10px;}
 }
