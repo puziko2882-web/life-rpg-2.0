@@ -1226,3 +1226,20 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   #page-home .home-pair-grid .home-calendar-foot{align-items:flex-start;flex-direction:column;gap:6px;}
   #page-home .home-pair-grid .home-calendar-open-label{white-space:normal;}
 }
+
+
+/* Ограниченная прокручиваемая область планов на главной */
+#page-home .home-calendar-events{
+  max-height:176px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:var(--line) transparent;
+  padding-right:3px;
+}
+#page-home .home-calendar-events::-webkit-scrollbar{width:5px;}
+#page-home .home-calendar-events::-webkit-scrollbar-track{background:transparent;}
+#page-home .home-calendar-events::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px;}
+@media(max-width:760px){
+  #page-home .home-calendar-events{max-height:132px;}
+}
