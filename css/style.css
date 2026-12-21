@@ -1587,3 +1587,22 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 
 /* Center and enlarge the empty state in the personal daily-quests list. */
 #home-quests .personal-quest-group .home-quest-empty{display:grid;place-items:center;min-height:100%;margin:0;padding:12px;text-align:center;font-size:13px;line-height:1.6;}
+
+
+/* Completed calendar events: clearer strike-through and subdued card treatment. */
+.calendar-event.done{opacity:.78;}
+.calendar-event.done .calendar-event-title,
+.home-calendar-event.done .home-calendar-event-title{
+  text-decoration-line:line-through;
+  text-decoration-thickness:2.5px;
+  text-decoration-color:var(--accent);
+  text-decoration-skip-ink:none;
+  opacity:1;
+}
+.calendar-event-chip.done{
+  opacity:.82;
+  text-decoration-line:line-through;
+  text-decoration-thickness:2px;
+  text-decoration-color:currentColor;
+  text-decoration-skip-ink:none;
+}
