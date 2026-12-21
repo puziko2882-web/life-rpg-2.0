@@ -2033,3 +2033,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
     padding-right:2px;
   }
 }
+
+/* Calendar recurring-event controls. */
+#calendar-form .calendar-repeat-field select,#calendar-form .calendar-repeat-days-field input{box-sizing:border-box;width:100%;min-width:0;height:44px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);font:inherit;font-size:12px;}
+#calendar-form .calendar-repeat-days-field small{font-size:10px;line-height:1.4;color:var(--muted);}
+#calendar-form .calendar-repeat-days-field[hidden]{display:none!important;}
