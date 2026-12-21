@@ -1361,12 +1361,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   background:color-mix(in srgb,var(--accent) 10%,var(--panel));
 }
 #page-home .home-diary-illustration{width:48px;height:48px;overflow:visible;}
-#page-home .diary-book-shadow{fill:color-mix(in srgb,var(--accent) 20%,var(--panel2));}
-#page-home .diary-book-cover{fill:var(--accent);stroke:color-mix(in srgb,var(--accent) 65%,var(--text));stroke-width:1.2;}
-#page-home .diary-book-page{fill:var(--panel);stroke:color-mix(in srgb,var(--accent) 30%,var(--line));stroke-width:1;}
-#page-home .diary-book-spine{stroke:color-mix(in srgb,var(--accent) 60%,var(--text));stroke-width:1.5;fill:none;}
-#page-home .diary-book-line{stroke:var(--muted);stroke-width:1.5;stroke-linecap:round;fill:none;opacity:.7;}
-#page-home .diary-book-ribbon{fill:var(--accent2);stroke:color-mix(in srgb,var(--accent2) 65%,var(--text));stroke-width:.7;}
 #page-home .home-diary-copy{
   width:100%;
   margin-top:auto;
