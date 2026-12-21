@@ -745,14 +745,14 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   align-items:stretch;
 }
 #page-home .home-summary-grid>.card{min-width:0}
-#page-home .home-summary-grid .day-card{min-height:100%}
+#page-home .home-activity-card{min-height:100%}
 #page-home .content-grid{grid-template-columns:minmax(0,1fr)}
 @media(max-width:760px){
   #page-home .home-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:13px}
   #page-home .home-summary-grid>.card{padding:16px 12px}
   #page-home .home-summary-grid .card-head{gap:8px;align-items:flex-start}
   #page-home .home-summary-grid .card-head h3{font-size:15px}
-  #page-home .home-summary-grid .day-number{font-size:38px}
+  #page-home .home-activity-card .day-number{font-size:38px}
   #page-home .home-summary-grid .money-balance{font-size:clamp(22px,6vw,30px)}
   #page-home .home-summary-grid .money-stats{gap:8px;flex-wrap:wrap}
   #page-home .home-summary-grid .diary-prompt{gap:6px}
@@ -760,7 +760,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 
 
 /* Home overview cards: normalize surface styling for both article and section elements */
-#page-home .home-summary-grid>.home-activity-card,
+#page-home .home-activity-card,
 #page-home .home-summary-grid>.home-finance-card{
   background:var(--panel2)!important;
   border:1px solid var(--line);
@@ -768,7 +768,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   padding-top:17px;
   padding-bottom:17px;
 }
-#page-home .home-summary-grid>.home-activity-card .card-head,
+#page-home .home-activity-card .card-head,
 #page-home .home-summary-grid>.home-finance-card .card-head{margin-bottom:12px}
 #page-home .home-summary-grid>.home-finance-card .money-stats{margin-top:12px}
 #page-home .home-summary-grid>.home-finance-card .money-balance{margin-top:0}
@@ -805,17 +805,17 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   padding-top:12px;
   padding-bottom:12px;
 }
-#page-home .home-summary-grid .day-card{
+#page-home .home-activity-card{
   min-height:0;
 }
-#page-home .home-summary-grid .day-number{
+#page-home .home-activity-card .day-number{
   font-size:48px;
   margin:14px 0 2px;
 }
-#page-home .home-summary-grid .day-card>p{
+#page-home .home-activity-card>p{
   margin-bottom:10px;
 }
-#page-home .home-summary-grid .day-foot{
+#page-home .home-activity-card .day-foot{
   margin-top:8px;
 }
 #page-home .home-summary-grid .home-finance-card .money-balance{
@@ -832,14 +832,14 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
     padding-top:11px;
     padding-bottom:11px;
   }
-  #page-home .home-summary-grid .day-number{
+  #page-home .home-activity-card .day-number{
     font-size:34px;
     margin:10px 0 2px;
   }
-  #page-home .home-summary-grid .day-card>p{
+  #page-home .home-activity-card>p{
     margin-bottom:8px;
   }
-  #page-home .home-summary-grid .day-foot{
+  #page-home .home-activity-card .day-foot{
     margin-top:6px;
   }
   #page-home .home-summary-grid .home-finance-card .money-balance{
@@ -851,7 +851,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 }
 
 /* Final normalization: both home overview cards must share the same outer geometry. */
-#page-home .home-summary-grid>.home-activity-card,
+#page-home .home-activity-card,
 #page-home .home-summary-grid>.home-finance-card{
   background:var(--panel)!important;
   box-shadow:var(--shadow)!important;
@@ -860,7 +860,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   border-style:solid!important;
 }
 @media(max-width:760px){
-  #page-home .home-summary-grid>.home-activity-card,
+  #page-home .home-activity-card,
   #page-home .home-summary-grid>.home-finance-card{
     padding:11px 14px!important;
   }
@@ -868,23 +868,23 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 
 
 /* Align the main text rows in the two home overview cards. */
-#page-home .home-summary-grid>.home-activity-card,
+#page-home .home-activity-card,
 #page-home .home-summary-grid>.home-finance-card{
   display:flex;
   flex-direction:column;
   justify-content:flex-start;
 }
-#page-home .home-summary-grid>.home-activity-card .card-head,
+#page-home .home-activity-card .card-head,
 #page-home .home-summary-grid>.home-finance-card .card-head{
   min-height:54px;
   margin-bottom:12px;
 }
-#page-home .home-summary-grid>.home-activity-card .card-head h3,
+#page-home .home-activity-card .card-head h3,
 #page-home .home-summary-grid>.home-finance-card .card-head h3{
   min-height:2.6em;
   line-height:1.3;
 }
-#page-home .home-summary-grid .day-number,
+#page-home .home-activity-card .day-number,
 #page-home .home-summary-grid .home-finance-card .money-balance{
   display:flex;
   align-items:flex-end;
@@ -892,7 +892,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   margin:0 0 2px;
   line-height:1;
 }
-#page-home .home-summary-grid .day-card>p,
+#page-home .home-activity-card>p,
 #page-home .home-summary-grid .home-finance-card .money-caption{
   display:flex;
   align-items:flex-start;
@@ -900,12 +900,12 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   margin:0;
 }
 @media(max-width:760px){
-  #page-home .home-summary-grid>.home-activity-card .card-head,
+  #page-home .home-activity-card .card-head,
   #page-home .home-summary-grid>.home-finance-card .card-head{
     min-height:50px;
     margin-bottom:10px;
   }
-  #page-home .home-summary-grid .day-number,
+  #page-home .home-activity-card .day-number,
   #page-home .home-summary-grid .home-finance-card .money-balance{
     min-height:42px;
   }
@@ -913,24 +913,24 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 
 
 /* Reliable alignment for the two compact home cards, including narrow phones. */
-#page-home .home-summary-grid>.home-activity-card .card-head,
+#page-home .home-activity-card .card-head,
 #page-home .home-summary-grid>.home-finance-card .card-head{
   display:block;
   height:68px;
   min-height:68px;
   margin:0 0 12px;
 }
-#page-home .home-summary-grid>.home-activity-card .card-head>div,
+#page-home .home-activity-card .card-head>div,
 #page-home .home-summary-grid>.home-finance-card .card-head>div{
   width:100%;
 }
-#page-home .home-summary-grid>.home-activity-card .card-head .eyebrow,
+#page-home .home-activity-card .card-head .eyebrow,
 #page-home .home-summary-grid>.home-finance-card .card-head .eyebrow{
   display:block;
   line-height:12px;
   height:12px;
 }
-#page-home .home-summary-grid>.home-activity-card .card-head h3,
+#page-home .home-activity-card .card-head h3,
 #page-home .home-summary-grid>.home-finance-card .card-head h3{
   display:-webkit-box;
   -webkit-box-orient:vertical;
@@ -941,7 +941,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   line-height:20px;
   margin:4px 0 0;
 }
-#page-home .home-summary-grid .day-number,
+#page-home .home-activity-card .day-number,
 #page-home .home-summary-grid .home-finance-card .money-balance{
   display:flex;
   align-items:flex-end;
@@ -952,7 +952,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   line-height:1;
   white-space:nowrap;
 }
-#page-home .home-summary-grid .day-card>p,
+#page-home .home-activity-card>p,
 #page-home .home-summary-grid .home-finance-card .money-caption{
   height:30px;
   min-height:30px;
@@ -961,27 +961,27 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   display:block;
 }
 @media(max-width:760px){
-  #page-home .home-summary-grid>.home-activity-card .card-head,
+  #page-home .home-activity-card .card-head,
   #page-home .home-summary-grid>.home-finance-card .card-head{
     height:62px;
     min-height:62px;
     margin-bottom:9px;
   }
-  #page-home .home-summary-grid>.home-activity-card .card-head h3,
+  #page-home .home-activity-card .card-head h3,
   #page-home .home-summary-grid>.home-finance-card .card-head h3{
     height:36px;
     min-height:36px;
     line-height:18px;
     font-size:14px;
   }
-  #page-home .home-summary-grid .day-number,
+  #page-home .home-activity-card .day-number,
   #page-home .home-summary-grid .home-finance-card .money-balance{
     height:44px;
     min-height:44px;
     font-size:clamp(22px,6vw,30px);
   }
-  #page-home .home-summary-grid .day-number span{font-size:17px}
-  #page-home .home-summary-grid .day-card>p,
+  #page-home .home-activity-card .day-number span{font-size:17px}
+  #page-home .home-activity-card>p,
   #page-home .home-summary-grid .home-finance-card .money-caption{
     height:30px;
     min-height:30px;
@@ -992,19 +992,19 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 
 
 /* Give the completed-ring count a clearer gap before its caption. */
-#page-home .home-summary-grid>.home-activity-card .day-number{
+#page-home .home-activity-card .day-number{
   margin-bottom:10px;
 }
 
 
 /* Make the ring count visibly separate from its caption. */
-#page-home .home-summary-grid>.home-activity-card .day-number{
+#page-home .home-activity-card .day-number{
   position:relative;
   top:-7px;
   margin-bottom:18px!important;
 }
 @media(max-width:760px){
-  #page-home .home-summary-grid>.home-activity-card .day-number{
+  #page-home .home-activity-card .day-number{
     top:-6px;
     margin-bottom:15px!important;
   }
@@ -1012,18 +1012,18 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 
 
 /* Force a clear, physical gap between the activity count and its caption. */
-#page-home .home-summary-grid>.home-activity-card #day-rings-count{
+#page-home .home-activity-card #day-rings-count{
   transform:translateY(-12px)!important;
   margin-bottom:0!important;
 }
-#page-home .home-summary-grid>.home-activity-card #day-rings-count+p{
+#page-home .home-activity-card #day-rings-count+p{
   margin-top:20px!important;
 }
 @media(max-width:760px){
-  #page-home .home-summary-grid>.home-activity-card #day-rings-count{
+  #page-home .home-activity-card #day-rings-count{
     transform:translateY(-10px)!important;
   }
-  #page-home .home-summary-grid>.home-activity-card #day-rings-count+p{
+  #page-home .home-activity-card #day-rings-count+p{
     margin-top:17px!important;
   }
 }
@@ -1034,7 +1034,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 
 
 /* Add breathing room between today's completed-ring count and its slash. */
-#page-home .home-summary-grid>.home-activity-card .day-number span{margin-left:3.5px;}
+#page-home .home-activity-card .day-number span{margin-left:3.5px;}
 
 
 /* Home header brand: centered mark and tagline, with page titles retained on other tabs. */
@@ -1462,3 +1462,9 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   #page-home .home-diary-icon-tile{width:clamp(72px,24cqw,92px);}
   #page-home .home-diary-copy{font-size:13px;}
 }
+
+
+/* Today card now sits in the lower pair row beside the diary. */
+#page-home .home-pair-grid>.home-activity-card{background:var(--panel2)!important;border:1px solid var(--line);box-shadow:var(--shadow);padding-top:17px;padding-bottom:17px;min-width:0;}
+#page-home .home-pair-grid>.home-activity-card .card-head{margin-bottom:12px;}
+@media(max-width:760px){#page-home .home-pair-grid>.home-activity-card{padding:16px 12px;}#page-home .home-pair-grid>.home-activity-card .card-head{gap:8px;align-items:flex-start;}#page-home .home-pair-grid>.home-activity-card .card-head h3{font-size:15px;}}
