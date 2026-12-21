@@ -15,7 +15,7 @@ async function load(){try{const [meta,quests,transactions,entries,goals,activity
 async function ensureQuestLibrary(){
   const marker=await get('meta','quest-library-version');
   if(marker?.version===QUEST_LIBRARY_VERSION)return 0;
-  const normalize=value=>String(value||'').trim().toLocaleLowerCase('ru-RU').replace(/\\s+/g,' ');
+  const normalize=value=>String(value||'').trim().toLocaleLowerCase('ru-RU').replace(/\s+/g,' ');
   const existing=new Set(state.quests.map(q=>(q.sphere||'none')+'::'+normalize(q.title)));
   const additions=QUEST_LIBRARY.filter(q=>!existing.has(q.sphere+'::'+normalize(q.title)));
   await putMany('quests',additions);
