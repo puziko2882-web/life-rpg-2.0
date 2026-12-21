@@ -1305,3 +1305,79 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   #page-home .home-calendar-weekday{font-size:10px;}
   #page-home .home-calendar-foot{font-size:11px;margin-top:10px;padding-top:9px;}
 }
+
+
+/* Calendar priority: compact star marker and priority-first ordering. */
+.calendar-priority-star{
+  display:inline-block;
+  margin-left:5px;
+  color:#f2bd55;
+  font-size:10px;
+  line-height:1;
+  vertical-align:1px;
+  text-shadow:0 0 7px color-mix(in srgb,#f2bd55 28%,transparent);
+}
+.calendar-event-chip .calendar-priority-star{
+  margin:0 3px 0 0;
+  font-size:8px;
+  vertical-align:0;
+}
+.calendar-priority-field select{
+  width:100%;
+  min-height:40px;
+  padding:9px 11px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:var(--panel2);
+  color:var(--text);
+  font:inherit;
+}
+
+/* Home diary card: illustrated journal tile above a clear writing prompt. */
+#page-home .home-diary-prompt{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  min-height:180px;
+  padding:16px;
+  cursor:pointer;
+  transition:border-color .18s,transform .18s;
+}
+#page-home .home-diary-prompt:hover,
+#page-home .home-diary-prompt:focus-visible{
+  border-color:color-mix(in srgb,var(--accent) 55%,var(--line));
+  outline:none;
+}
+#page-home .home-diary-prompt:active{transform:translateY(1px);}
+#page-home .home-diary-icon-tile{
+  width:62px;
+  height:62px;
+  display:grid;
+  place-items:center;
+  border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));
+  border-radius:13px;
+  background:color-mix(in srgb,var(--accent) 10%,var(--panel));
+}
+#page-home .home-diary-illustration{width:48px;height:48px;overflow:visible;}
+#page-home .diary-book-shadow{fill:color-mix(in srgb,var(--accent) 20%,var(--panel2));}
+#page-home .diary-book-cover{fill:var(--accent);stroke:color-mix(in srgb,var(--accent) 65%,var(--text));stroke-width:1.2;}
+#page-home .diary-book-page{fill:var(--panel);stroke:color-mix(in srgb,var(--accent) 30%,var(--line));stroke-width:1;}
+#page-home .diary-book-spine{stroke:color-mix(in srgb,var(--accent) 60%,var(--text));stroke-width:1.5;fill:none;}
+#page-home .diary-book-line{stroke:var(--muted);stroke-width:1.5;stroke-linecap:round;fill:none;opacity:.7;}
+#page-home .diary-book-ribbon{fill:var(--accent2);stroke:color-mix(in srgb,var(--accent2) 65%,var(--text));stroke-width:.7;}
+#page-home .home-diary-copy{
+  width:100%;
+  margin-top:auto;
+  color:var(--text);
+  font-size:14px;
+  font-weight:700;
+  line-height:1.45;
+}
+@media(max-width:760px){
+  #page-home .home-diary-prompt{min-height:158px;padding:14px;gap:12px;}
+  #page-home .home-diary-icon-tile{width:54px;height:54px;border-radius:11px;}
+  #page-home .home-diary-illustration{width:42px;height:42px;}
+  #page-home .home-diary-copy{font-size:12px;}
+}
