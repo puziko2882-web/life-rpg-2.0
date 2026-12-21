@@ -127,12 +127,15 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
 
   function renderHomeAgenda() {
     const date = today();
-    const dateLabel = parseDate(date).toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    const dateNode = $('#home-calendar-date');
+    const dateObject = parseDate(date);
+    const dayNode = $('#home-calendar-day-number');
+    const weekdayNode = $('#home-calendar-weekday');
     const eventsNode = $('#home-calendar-events');
     const countNode = $('#home-calendar-count');
-    if (!dateNode || !eventsNode) return;
-    dateNode.textContent = dateLabel;
+    if (!dayNode || !weekdayNode || !eventsNode) return;
+    const weekdays = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+    dayNode.textContent = dateObject.getDate();
+    weekdayNode.textContent = weekdays[dateObject.getDay()];
     const events = eventsForDay(date);
     if (countNode) countNode.textContent = `Всего планов: ${events.length}`;
     eventsNode.innerHTML = events.length ? events.map(event => `
