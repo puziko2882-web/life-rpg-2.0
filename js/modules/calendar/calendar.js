@@ -85,8 +85,24 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
   timeInput?.addEventListener('input', syncTimePlaceholder);
   timeInput?.addEventListener('change', syncTimePlaceholder);
 
+  function recurrenceMatches(event, key) {
+    if (key < event.date) return false;
+    const date = parseDate(key);
+    const recurrence = event.recurrence || { type: 'none' };
+    if (recurrence.type === 'weekly') return date.getDay() === parseDate(event.date).getDay();
+    if (recurrence.type === 'monthly-first') return date.getDate() === 1;
+    if (recurrence.type === 'monthly-days') return Array.isArray(recurrence.days) && recurrence.days.includes(date.getDate());
+    return key === event.date;
+  }
+
   function eventsForDay(key) {
-    return state.events.filter(event => event.date === key).sort((a, b) => Number(Boolean(a.done)) - Number(Boolean(b.done)) || Number(b.priority === 'high') - Number(a.priority === 'high') || (a.time || '99:99').localeCompare(b.time || '99:99'));
+    return state.events.filter(event => recurrenceMatches(event, key)).map(event => ({
+      ...event,
+      occurrenceDate: key,
+      done: event.recurrence && event.recurrence.type !== 'none'
+        ? (event.doneDates || []).includes(key)
+        : Boolean(event.done)
+    })).sort((a, b) => Number(Boolean(a.done)) - Number(Boolean(b.done)) || Number(b.priority === 'high') - Number(a.priority === 'high') || (a.time || '99:99').localeCompare(b.time || '99:99'));
   }
 
   function renderGrid() {
@@ -131,7 +147,7 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
         <div class="calendar-event-time">${event.time ? escapeHTML(event.time) : 'Весь день'}</div>
         <div><div class="calendar-event-title">${escapeHTML(event.title)}${event.priority === 'high' ? '<span class="calendar-priority-star" aria-label="Высокий приоритет">★</span>' : ''}</div>${event.description ? `<div class="calendar-event-description">${escapeHTML(event.description)}</div>` : ''}</div>
         <div class="calendar-event-actions">
-          <button type="button" class="small-btn" data-calendar-toggle="${event.id}">${event.done ? 'Вернуть' : 'Готово'}</button>
+          <button type="button" class="small-btn" data-calendar-toggle="${event.id}" data-occurrence-date="${event.occurrenceDate}">${event.done ? 'Вернуть' : 'Готово'}</button>
           <button type="button" class="small-btn" data-calendar-edit="${event.id}">Изменить</button>
           <button type="button" class="small-btn" data-calendar-delete="${event.id}">Удалить</button>
         </div>
@@ -173,6 +189,9 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
     form.elements.id.value = '';
     form.elements.date.value = state.selected;
     form.elements.priority.value = 'normal';
+    form.elements.repeat.value = 'none';
+    form.elements.repeatDays.value = '';
+    syncRepeatFields();
     $('#calendar-editor-title', root).textContent = 'Добавить событие';
     form.querySelector('button[type="submit"]').textContent = 'Сохранить событие';
   }
@@ -187,12 +206,22 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
     syncTimePlaceholder();
     form.elements.description.value = event?.description || '';
     form.elements.priority.value = event?.priority === 'high' ? 'high' : 'normal';
+    form.elements.repeat.value = event?.recurrence?.type || 'none';
+    form.elements.repeatDays.value = (event?.recurrence?.days || []).join(', ');
+    syncRepeatFields();
     form.elements.color.value = safeEventColor(event?.color);
     $('#calendar-editor-title', root).textContent = event ? 'Изменить событие' : 'Добавить событие';
     form.querySelector('button[type="submit"]').textContent = event ? 'Сохранить изменения' : 'Сохранить событие';
     $('#calendar-editor-card', root).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     form.elements.title.focus({ preventScroll: true });
   }
+
+  function syncRepeatFields() {
+    const repeat = form.elements.repeat?.value || 'none';
+    const daysField = $('#calendar-repeat-days-field', root);
+    if (daysField) daysField.hidden = repeat !== 'monthly-days';
+  }
+  form.elements.repeat?.addEventListener('change', syncRepeatFields);
 
   async function saveEvent(event) {
     event.preventDefault();
@@ -201,6 +230,17 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
     const date = String(data.get('date') || '');
     if (!title || !/^\d{4}-\d{2}-\d{2}$/.test(date)) { toast('Проверь название и дату события'); return; }
     const previous = state.events.find(item => item.id === state.editing);
+    const repeatType = String(data.get('repeat') || 'none');
+    const repeatDays = repeatType === 'monthly-days'
+      ? [...new Set(String(data.get('repeatDays') || '').split(/[,;\s]+/).filter(Boolean).map(Number))]
+      : [];
+    if (repeatType === 'monthly-days' && (!repeatDays.length || repeatDays.some(day => !Number.isInteger(day) || day < 1 || day > 31))) {
+      toast('Укажи числа месяца от 1 до 31, например: 5, 6, 7');
+      return;
+    }
+    const recurrence = repeatType === 'monthly-days'
+      ? { type: repeatType, days: repeatDays.sort((a, b) => a - b) }
+      : { type: ['weekly', 'monthly-first'].includes(repeatType) ? repeatType : 'none' };
     const record = {
       id: state.editing || uid(),
       title,
@@ -208,6 +248,8 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
       time: String(data.get('time') || ''),
       description: String(data.get('description') || '').trim(),
       priority: data.get('priority') === 'high' ? 'high' : 'normal',
+      recurrence,
+      doneDates: previous?.doneDates || [],
       color: safeEventColor(data.get('color')),
       done: previous?.done || false,
       created: previous?.created || today(),
@@ -258,7 +300,17 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
     }
     if (target.dataset.calendarToggle) {
       const record = state.events.find(item => item.id === target.dataset.calendarToggle);
-      if (record) { record.done = !record.done; await put('calendarEvents', record); render(); }
+      if (record) {
+        const occurrenceDate = target.dataset.occurrenceDate || record.date;
+        if (record.recurrence && record.recurrence.type !== 'none') {
+          const doneDates = new Set(record.doneDates || []);
+          if (doneDates.has(occurrenceDate)) doneDates.delete(occurrenceDate);
+          else doneDates.add(occurrenceDate);
+          record.doneDates = [...doneDates];
+        } else record.done = !record.done;
+        await put('calendarEvents', record);
+        render();
+      }
       return;
     }
     if (target.dataset.calendarDelete) {
