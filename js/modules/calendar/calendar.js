@@ -130,13 +130,18 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
     const dateLabel = parseDate(date).toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     const dateNode = $('#home-calendar-date');
     const eventsNode = $('#home-calendar-events');
+    const countNode = $('#home-calendar-count');
     if (!dateNode || !eventsNode) return;
     dateNode.textContent = dateLabel;
     const events = eventsForDay(date);
+    if (countNode) countNode.textContent = `Всего планов: ${events.length}`;
     eventsNode.innerHTML = events.length ? events.map(event => `
       <div class="home-calendar-event${event.done ? ' done' : ''}">
         <span class="home-calendar-event-time">${event.time ? escapeHTML(event.time) : 'Весь день'}</span>
-        <span class="home-calendar-event-title">${escapeHTML(event.title)}</span>
+        <span class="home-calendar-event-copy">
+          <span class="home-calendar-event-title">${escapeHTML(event.title)}</span>
+          ${event.description ? `<span class="home-calendar-event-description">${escapeHTML(event.description)}</span>` : ''}
+        </span>
         ${event.done ? '<span class="home-calendar-event-status">Готово</span>' : ''}
       </div>`).join('') : '<p class="home-calendar-empty">На сегодня пока нет запланированных событий.</p>';
   }
