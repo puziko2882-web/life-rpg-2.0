@@ -1595,7 +1595,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 .home-calendar-event.done .home-calendar-event-title{
   text-decoration-line:line-through;
   text-decoration-thickness:2.5px;
-  text-decoration-color:var(--accent);
+  text-decoration-color:#fff;
   text-decoration-skip-ink:none;
   opacity:1;
 }
@@ -1603,6 +1603,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   opacity:.82;
   text-decoration-line:line-through;
   text-decoration-thickness:2px;
-  text-decoration-color:currentColor;
+  text-decoration-color:#fff;
   text-decoration-skip-ink:none;
 }
