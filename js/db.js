@@ -114,3 +114,22 @@ export async function readSnapshot() {
     .then(records => { snapshot[store] = records || []; })));
   return snapshot;
 }
+
+
+export async function putMany(store, values) {
+  if (!STORES.includes(store)) throw new TypeError(`Unknown store: ${store}`);
+  if (!Array.isArray(values) || values.some(value => !value || value.id === undefined || value.id === null)) {
+    throw new TypeError('Stored records must have an id');
+  }
+  if (!values.length) return 0;
+  const db = await openDB();
+  const tx = db.transaction(store, 'readwrite');
+  const objectStore = tx.objectStore(store);
+  for (const value of values) objectStore.put(value);
+  await new Promise((resolve, reject) => {
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error('Bulk write transaction aborted'));
+  });
+  return values.length;
+}
