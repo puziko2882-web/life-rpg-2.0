@@ -1629,3 +1629,30 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 
 /* Mobile transaction history: reliable touch scrolling and tap-to-edit. */
 @media(max-width:760px){.transaction-column-list{height:340px;min-height:340px;max-height:340px;overflow-y:scroll;overflow-x:hidden;position:relative;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;}.transaction-row{cursor:pointer;}.transaction-row:focus-visible{outline:1px solid var(--accent);outline-offset:2px;border-radius:6px;}}
+
+/* Mobile transaction history: fixed columns with independent scrolling */
+@media(max-width:760px){
+  .table-card{padding:12px;}
+  .table-card #transaction-list{align-items:stretch;}
+  .table-card .transaction-column{
+    display:flex;
+    flex-direction:column;
+    height:320px;
+    min-height:320px;
+    max-height:320px;
+    overflow:hidden;
+  }
+  .table-card .transaction-column-list{
+    flex:1 1 auto;
+    height:auto;
+    min-height:0;
+    max-height:none;
+    overflow-y:auto;
+    overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-y:contain;
+    touch-action:pan-y;
+    scrollbar-width:thin;
+    padding:0 4px 0 0;
+  }
+}
