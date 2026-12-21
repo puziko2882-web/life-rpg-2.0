@@ -1553,3 +1553,22 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   #page-quests .quest-folder .quest-actions{grid-column:2 / -1;flex-direction:row;justify-content:flex-start;}
   #page-quests .quest-folder .task-xp{white-space:nowrap;}
 }
+
+/* Daily focus tasks use the matching activity-ring color. */
+.home-focus-task{
+  border:1px solid color-mix(in srgb,var(--task-ring-color,var(--line)) 58%,var(--line));
+  border-radius:12px;
+  padding:11px 12px;
+  margin:0 0 8px;
+  background:color-mix(in srgb,var(--task-ring-color,var(--panel)) 5%,var(--panel));
+  transition:border-color .2s,background .2s,opacity .2s;
+}
+.home-focus-task:last-child{margin-bottom:0;}
+.home-focus-task.done .task-info b{
+  text-decoration:line-through;
+  text-decoration-thickness:1.5px;
+  opacity:.62;
+}
+.home-focus-task.done .task-info small,
+.home-focus-task.done .task-xp{opacity:.55;}
+.home-focus-task .task-check{border-color:color-mix(in srgb,var(--task-ring-color,var(--line)) 65%,var(--line));}
