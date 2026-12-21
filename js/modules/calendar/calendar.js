@@ -27,6 +27,19 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
     </div>`);
   const timeInput = $('#calendar-time', root);
   const timeControl = timeInput?.closest('.calendar-time-control');
+  function setCalendarPanelOpen(name, open) {
+    const panel = $('#calendar-' + name + '-panel', root);
+    const toggle = $('#calendar-' + name + '-toggle', root);
+    if (!panel || !toggle) return;
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  function toggleCalendarPanel(name) {
+    const panel = $('#calendar-' + name + '-panel', root);
+    if (panel) setCalendarPanelOpen(name, panel.hidden);
+  }
+
   function closeMonthPicker() {
     const picker = $('#calendar-month-picker', root);
     const trigger = $('#calendar-month-label', root);
@@ -165,6 +178,7 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
   }
 
   function openForm(event = null) {
+    setCalendarPanelOpen('editor', true);
     state.editing = event?.id || null;
     form.elements.id.value = event?.id || '';
     form.elements.title.value = event?.title || '';
@@ -211,6 +225,8 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
 
   root.addEventListener('click', async event => {
     const target = event.target.closest('button');
+    if (target?.id === 'calendar-agenda-toggle') { toggleCalendarPanel('agenda'); return; }
+    if (target?.id === 'calendar-editor-toggle') { toggleCalendarPanel('editor'); return; }
     if (target?.id === 'calendar-month-label') {
       const picker = $('#calendar-month-picker', root);
       if (picker?.hidden) openMonthPicker(); else closeMonthPicker();
@@ -228,7 +244,7 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
       closeMonthPicker();
       state.selected = today(); state.month = parseDate(today()); resetForm(); render(); return;
     }
-    if (target.id === 'calendar-add') { openForm(); return; }
+    if (target.id === 'calendar-add') { openForm(); $('#calendar-editor-panel', root)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
     if (target.id === 'calendar-cancel') { resetForm(); return; }
     if (target.dataset.calendarDay) {
       state.selected = target.dataset.calendarDay;
