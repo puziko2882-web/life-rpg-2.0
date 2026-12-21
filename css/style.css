@@ -1495,3 +1495,61 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   width:100%;
   margin-top:auto;
 }
+
+
+/* Quest folders: organize the task library by the activity ring each task advances. */
+#page-quests #quest-list{display:grid;gap:12px;}
+#page-quests .quest-folder{
+  --folder-color:var(--accent);
+  min-width:0;
+  overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--folder-color) 24%,var(--line));
+  border-radius:15px;
+  background:var(--panel);
+  box-shadow:var(--shadow);
+}
+#page-quests .quest-folder-summary{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:76px;
+  padding:14px 17px;
+  cursor:pointer;
+  list-style:none;
+  user-select:none;
+}
+#page-quests .quest-folder-summary::-webkit-details-marker{display:none;}
+#page-quests .quest-folder-summary::marker{content:"";}
+#page-quests .quest-folder-summary:hover{background:color-mix(in srgb,var(--folder-color) 5%,transparent);}
+#page-quests .quest-folder-mark{
+  width:42px;height:42px;flex:0 0 42px;
+  display:grid;place-items:center;
+  border-radius:12px;
+  color:var(--folder-color);
+  background:color-mix(in srgb,var(--folder-color) 13%,var(--panel2));
+  border:1px solid color-mix(in srgb,var(--folder-color) 25%,var(--line));
+}
+#page-quests .quest-folder-symbol{font-size:21px;line-height:1;}
+#page-quests .quest-folder-copy{display:grid;gap:4px;min-width:0;flex:1;}
+#page-quests .quest-folder-copy b{font:700 13px Manrope,sans-serif;color:var(--text);}
+#page-quests .quest-folder-copy small{font-size:10px;color:var(--muted);}
+#page-quests .quest-folder-count{
+  min-width:27px;height:27px;padding:0 7px;
+  display:grid;place-items:center;
+  border-radius:9px;background:color-mix(in srgb,var(--folder-color) 12%,var(--panel2));
+  color:var(--folder-color);font-size:11px;font-weight:800;
+}
+#page-quests .quest-folder-chevron{color:var(--muted);font-size:16px;transition:transform .18s;}
+#page-quests .quest-folder[open] .quest-folder-chevron{transform:rotate(180deg);}
+#page-quests .quest-folder-items{display:grid;gap:9px;padding:0 12px 12px;}
+#page-quests .quest-folder-items:before{content:"";height:1px;background:color-mix(in srgb,var(--folder-color) 18%,var(--line));margin:0 4px 2px;}
+#page-quests .quest-folder .quest-card{box-shadow:none;background:var(--panel2);border-color:var(--line);padding:13px 14px;border-radius:11px;}
+#page-quests .quest-folder-empty{margin:0;padding:12px 8px 14px;text-align:center;color:var(--muted);font-size:11px;}
+@media(max-width:760px){
+  #page-quests .quest-folder-summary{min-height:68px;padding:12px;}
+  #page-quests .quest-folder-mark{width:38px;height:38px;flex-basis:38px;}
+  #page-quests .quest-folder-items{padding:0 8px 9px;gap:8px;}
+  #page-quests .quest-folder .quest-card{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:9px;padding:12px 10px;align-items:center;}
+  #page-quests .quest-folder .quest-actions{grid-column:2 / -1;flex-direction:row;justify-content:flex-start;}
+  #page-quests .quest-folder .task-xp{white-space:nowrap;}
+}
