@@ -86,6 +86,7 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
   timeInput?.addEventListener('change', syncTimePlaceholder);
 
   function recurrenceMatches(event, key) {
+    if (key === event.date) return true;
     if (key < event.date) return false;
     const date = parseDate(key);
     const recurrence = event.recurrence || { type: 'none' };
