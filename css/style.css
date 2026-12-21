@@ -1984,3 +1984,17 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 /* Finance page keeps the same goals-card layout as the home page. */
 #page-finance .home-goals-card{margin-top:0;margin-bottom:14px;}
 #page-finance .home-goals-head .text-btn{font-size:10px;padding:4px 0;white-space:nowrap;}
+
+
+/* Calendar: maximize day-tile width while keeping all seven columns in one row. */
+.page-calendar .calendar-card{padding-left:12px;padding-right:12px}
+.page-calendar .calendar-scroll{width:100%;max-width:100%;overflow-x:hidden}
+.page-calendar .calendar-weekdays,
+.page-calendar .calendar-grid{width:100%;min-width:0;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.page-calendar .calendar-day{min-width:0}
+@media(max-width:760px){
+  .page-calendar .calendar-card{padding-left:7px;padding-right:7px}
+  .page-calendar .calendar-weekdays,
+  .page-calendar .calendar-grid{gap:2px}
+  .page-calendar .calendar-day{padding-left:2px;padding-right:2px}
+}
