@@ -1810,3 +1810,50 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   .finance-goals-card .task-list{height:155px;gap:6px;padding-right:4px;}
   .finance-goals-card .goal-card{padding:8px 9px;border-radius:10px;}
 }
+
+
+/* Home financial goals preview: compact progress overview linked to Finance. */
+#page-home .home-goals-card{
+  margin-top:14px;
+  padding:15px 18px;
+  background:var(--panel);
+  cursor:pointer;
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+#page-home .home-goals-card:hover,
+#page-home .home-goals-card:focus-visible{
+  border-color:var(--accent);
+  outline:2px solid color-mix(in srgb,var(--accent) 28%,transparent);
+  outline-offset:0;
+}
+#page-home .home-goals-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:13px;
+}
+#page-home .home-goals-head h3{margin-top:4px;font-size:15px;}
+#page-home .home-goals-link{color:var(--accent);font-size:10px;font-weight:700;white-space:nowrap;}
+#page-home .home-goals-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+#page-home .home-goal-item{min-width:0;}
+#page-home .home-goal-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+#page-home .home-goal-top b{font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#page-home .home-goal-top span{font-size:11px;color:var(--accent);font-weight:800;flex:none;}
+#page-home .home-goal-progress{height:7px;border-radius:8px;background:var(--panel2);overflow:hidden;}
+#page-home .home-goal-progress i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+#page-home .home-goal-meta{display:flex;justify-content:space-between;gap:8px;margin-top:7px;color:var(--muted);font-size:10px;}
+#page-home .home-goal-meta span{min-width:0;}
+#page-home .home-goals-empty{margin:0;color:var(--muted);font-size:11px;line-height:1.5;}
+#page-home .home-goals-more{margin-top:10px;color:var(--muted);font-size:10px;}
+@media(max-width:760px){
+  #page-home .home-goals-card{margin-top:12px;padding:13px 14px;}
+  #page-home .home-goals-head{margin-bottom:11px;}
+  #page-home .home-goals-list{grid-template-columns:1fr;gap:12px;}
+  #page-home .home-goal-top b{font-size:11px;}
+  #page-home .home-goal-meta{font-size:9px;}
+}
