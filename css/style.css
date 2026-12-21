@@ -1468,3 +1468,30 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 #page-home .home-pair-grid>.home-activity-card{background:var(--panel2)!important;border:1px solid var(--line);box-shadow:var(--shadow);padding-top:17px;padding-bottom:17px;min-width:0;}
 #page-home .home-pair-grid>.home-activity-card .card-head{margin-bottom:12px;}
 @media(max-width:760px){#page-home .home-pair-grid>.home-activity-card{padding:16px 12px;}#page-home .home-pair-grid>.home-activity-card .card-head{gap:8px;align-items:flex-start;}#page-home .home-pair-grid>.home-activity-card .card-head h3{font-size:15px;}}
+
+
+/* Anchor the plan count at the bottom; center the empty-state message in the remaining card space. */
+#page-home .home-calendar-card{
+  display:flex;
+  flex-direction:column;
+  min-height:100%;
+}
+#page-home .home-calendar-events:has(.home-calendar-empty){
+  flex:1 1 auto;
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:0;
+  padding:8px 4px;
+}
+#page-home .home-calendar-events .home-calendar-empty{
+  width:100%;
+  margin:0;
+  text-align:center;
+}
+#page-home .home-calendar-foot{
+  flex:0 0 auto;
+  width:100%;
+  margin-top:auto;
+}
