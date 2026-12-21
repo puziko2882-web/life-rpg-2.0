@@ -1623,5 +1623,5 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 @media(max-width:760px){.table-card #transaction-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.transaction-column{padding:0 9px;}.transaction-column:first-child{padding-left:0;}.transaction-column:last-child{padding-right:0;}.transaction-column h4{font-size:11px;}.transaction-row{font-size:10px;}.transaction-actions{flex-wrap:wrap;}.transaction-actions .small-btn{font-size:9px;padding:5px 6px;}}
 
 /* Monthly transaction history: independent scrolling for each column. */
-.transaction-column-list{max-height:340px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-right:4px;}
+.transaction-column-list{display:block;height:340px;min-height:0;max-height:340px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:0 4px 0 0;}
 .transaction-month-label{display:inline-block;margin-left:7px;color:var(--accent);font-size:.78em;font-weight:700;text-transform:lowercase;}
