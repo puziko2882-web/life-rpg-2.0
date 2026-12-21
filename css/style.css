@@ -1784,13 +1784,16 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
 /* Desktop keeps the original open finance dashboard; mobile uses collapsible panels. */
 @media(min-width:761px){
   .finance-panel-buttons{display:none;}
-  .finance-panels{display:contents;}
+  .finance-panels{display:flex;flex-direction:column;}
   .finance-panels .calendar-panel-content[hidden]{display:block!important;}
-  .finance-primary-panels{display:grid;}
+  .finance-primary-panels{display:grid;order:1;}
+  #finance-history-panel{order:2;}
+  #finance-archive-panel{order:3;}
 }
 @media(max-width:760px){
   .finance-panel-buttons{display:grid;}
   .finance-panels{display:grid;}
   .finance-panels .calendar-panel-content[hidden]{display:none!important;}
+  .finance-statistics-card[hidden]{display:block!important;}
   .finance-primary-panels{display:grid;}
 }
