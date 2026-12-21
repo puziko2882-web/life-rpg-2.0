@@ -29,7 +29,6 @@ async function ensureDailyFocus(){
   cutoff.setDate(cutoff.getDate()-90);
   const cutoffDate=cutoff.toISOString().slice(0,10);
   const recentTasks=state.quests.filter(q=>q.dailyFocusDate&&q.dailyFocusDate>=cutoffDate&&q.dailyFocusDate<date);
-  const recentTitles=new Set(recentTasks.map(q=>(q.sphere||'')+'::'+q.title));
   const recentLibraryIds=new Set(recentTasks.map(q=>q.sourceTaskId).filter(Boolean));
   const todayTasks=state.quests.filter(q=>q.dailyFocusDate===date&&!q.dailyCustom);
   for(const q of todayTasks){
@@ -46,12 +45,11 @@ async function ensureDailyFocus(){
       state.quests.push(item);
       current.push(item);
       recentLibraryIds.add(template.id);
-      recentTitles.add(sphere.id+'::'+template.title);
       await put('quests',item);
     }
   }
 }
-function currentActivity(){return state.activity.find(a=>a.date===today())||{id:today(),date:today(),values:{}}}
+function currentActivity(){const activity=state.activity.find(a=>a.date===today())||{id:today(),date:today(),values:{}};activity.values=activity.values||{};for(const sphere of SPHERES)if(!Number.isFinite(Number(activity.values[sphere.id])))activity.values[sphere.id]=0;return activity}
 function levelData(){let xp=state.profile.xp||0,level=1,remaining=xp;while(remaining>=xpForLevel(level)){remaining-=xpForLevel(level);level++;}return {level,within:remaining,need:xpForLevel(level)}}
 async function award(xp){state.profile.xp=(state.profile.xp||0)+xp;const ld=levelData();state.profile.level=ld.level;await put('meta',{id:'profile',...state.profile});}
 async function unlockAchievements(){const done=state.quests.filter(q=>q.done),xp=state.profile.xp||0,act=currentActivity(),closed=SPHERES.filter(s=>(act.values[s.id]||0)>=100).length;const checks={firstQuest:done.length>=1,xp50:xp>=50,xp100:xp>=100,firstRing:closed>=1,successfulDay:closed>=4,quests5:done.length>=5,quests10:done.length>=10,xp500:xp>=500,quests20:done.length>=20,perfectDay:closed===6,quests30:done.length>=30,firstMoney:state.transactions.length>=1,firstIncome:state.transactions.some(t=>t.type==='income'),expenses10:state.transactions.filter(t=>t.type==='expense').length>=10,firstGoal:state.goals.length>=1,firstEntry:state.entries.length>=1,entries5:state.entries.length>=5,learning5:done.filter(q=>q.sphere==='learning').length>=5,health5:done.filter(q=>q.sphere==='health').length>=5,social5:done.filter(q=>q.sphere==='social').length>=5,level2:levelData().level>=2,level5:levelData().level>=5,xp2000:xp>=2000,quests50:done.length>=50,xp5000:xp>=5000};for(const [name,desc,icon,rarity,key] of ACHIEVEMENTS){if(checks[key]&&!state.unlocked.some(a=>a.key===key)){const item={id:key,key,name,desc,icon,rarity,date:today()};state.unlocked.push(item);await put('achievements',item);toast(`Получено достижение: ${name}`);}}}
