@@ -1199,3 +1199,30 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   #page-home .home-calendar-open-label{font-size:9px;}
   #page-home .home-calendar-event-description{font-size:9px;}
 }
+
+
+/* Keep the self-care prompt and calendar side by side, like Today and Finance. */
+#page-home .home-pair-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  margin-top:18px;
+  align-items:stretch;
+}
+#page-home .home-pair-grid>.card{min-width:0;height:100%;margin:0;}
+#page-home .home-pair-grid .home-diary-prompt,
+#page-home .home-pair-grid .home-calendar-card{
+  background:var(--panel2);
+}
+@media(max-width:760px){
+  #page-home .home-pair-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:13px;}
+  #page-home .home-pair-grid>.card{padding:16px 12px;}
+  #page-home .home-pair-grid .diary-prompt{align-items:flex-start;gap:6px;}
+  #page-home .home-pair-grid .diary-prompt small{font-size:9px;line-height:1.35;}
+  #page-home .home-pair-grid .home-calendar-head h3{font-size:14px;}
+  #page-home .home-pair-grid .home-calendar-date{font-size:12px;line-height:1.35;}
+  #page-home .home-pair-grid .home-calendar-event{grid-template-columns:minmax(0,1fr);gap:3px;padding:8px;}
+  #page-home .home-pair-grid .home-calendar-event-status{display:none;}
+  #page-home .home-pair-grid .home-calendar-foot{align-items:flex-start;flex-direction:column;gap:6px;}
+  #page-home .home-pair-grid .home-calendar-open-label{white-space:normal;}
+}
