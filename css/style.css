@@ -1998,3 +1998,14 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   .page-calendar .calendar-grid{gap:2px}
   .page-calendar .calendar-day{padding-left:2px;padding-right:2px}
 }
+
+
+/* Calendar tiles: use nearly the full card width without wrapping the seven days. */
+.page-calendar .calendar-card{padding-left:6px;padding-right:6px}
+.page-calendar .calendar-weekdays,
+.page-calendar .calendar-grid{gap:2px}
+@media(max-width:760px){
+  .page-calendar .calendar-card{padding-left:2px;padding-right:2px}
+  .page-calendar .calendar-weekdays,
+  .page-calendar .calendar-grid{gap:1px}
+}
