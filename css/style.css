@@ -1606,3 +1606,15 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   text-decoration-color:#fff;
   text-decoration-skip-ink:none;
 }
+
+
+/* Calendar collapsible lower panels */
+.calendar-panels{display:grid;gap:10px;margin-top:15px;}
+.calendar-panel-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.calendar-panel-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:11px 15px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:700 12px Manrope,sans-serif;text-align:left;box-shadow:var(--shadow);}
+.calendar-panel-toggle:hover,.calendar-panel-toggle[aria-expanded="true"]{border-color:color-mix(in srgb,var(--accent) 48%,var(--line));background:color-mix(in srgb,var(--accent) 7%,var(--panel));}
+.calendar-panel-chevron{color:var(--muted);font-size:16px;transition:transform .2s ease;}
+.calendar-panel-toggle[aria-expanded="true"] .calendar-panel-chevron{transform:rotate(180deg);}
+.calendar-panel-content[hidden]{display:none!important;}
+.calendar-panel-content{min-width:0;}
+@media(max-width:760px){.calendar-panel-buttons{gap:8px;}.calendar-panel-toggle{min-height:42px;padding:10px 12px;font-size:11px;}}
