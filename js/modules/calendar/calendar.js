@@ -136,7 +136,7 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
     const events = eventsForDay(date);
     if (countNode) countNode.textContent = `Всего планов: ${events.length}`;
     eventsNode.innerHTML = events.length ? events.map(event => `
-      <div class="home-calendar-event${event.done ? ' done' : ''}">
+      <div class="home-calendar-event${event.done ? ' done' : ''}" style="--home-event-color:${safeEventColor(event.color)}">
         <span class="home-calendar-event-time">${event.time ? escapeHTML(event.time) : 'Весь день'}</span>
         <span class="home-calendar-event-copy">
           <span class="home-calendar-event-title">${escapeHTML(event.title)}</span>
