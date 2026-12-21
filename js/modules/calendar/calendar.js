@@ -73,7 +73,7 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
   timeInput?.addEventListener('change', syncTimePlaceholder);
 
   function eventsForDay(key) {
-    return state.events.filter(event => event.date === key).sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+    return state.events.filter(event => event.date === key).sort((a, b) => Number(b.priority === 'high') - Number(a.priority === 'high') || (a.time || '99:99').localeCompare(b.time || '99:99'));
   }
 
   function renderGrid() {
@@ -102,7 +102,7 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
         const green = parseInt(color.slice(3, 5), 16);
         const blue = parseInt(color.slice(5, 7), 16);
         const chipStyle = `background-color:rgba(${red},${green},${blue},.18);color:${color};border:1px solid rgba(${red},${green},${blue},.58)`;
-        return `<span class="calendar-event-chip${event.done ? ' done' : ''}" style="${chipStyle}" title="${escapeHTML(event.title)}">${escapeHTML(shortTitle.length > 17 ? shortTitle.slice(0, 16) + '…' : shortTitle)}</span>`;
+        return `<span class="calendar-event-chip${event.done ? ' done' : ''}" style="${chipStyle}" title="${escapeHTML(event.title)}">${event.priority === 'high' ? '<span class="calendar-priority-star" aria-label="Высокий приоритет">★</span>' : ''}${escapeHTML(shortTitle.length > 17 ? shortTitle.slice(0, 16) + '…' : shortTitle)}</span>`;
       }).join('');
       const moreEvents = dayEvents.length > 2 ? `<span class="calendar-day-more">+${dayEvents.length - 2}</span>` : '';
       return `<button type="button" class="${classes}" data-calendar-day="${key}" aria-label="${longDate(key)}, событий: ${dayEvents.length}" aria-pressed="${key === state.selected}"><span class="calendar-day-number">${date.getDate()}</span><span class="calendar-day-events">${eventLabels}${moreEvents}</span></button>`;
@@ -116,7 +116,7 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
     $('#calendar-agenda', root).innerHTML = events.length ? events.map(event => `
       <article class="calendar-event ${event.done ? 'done' : ''}">
         <div class="calendar-event-time">${event.time ? escapeHTML(event.time) : 'Весь день'}</div>
-        <div><div class="calendar-event-title">${escapeHTML(event.title)}</div>${event.description ? `<div class="calendar-event-description">${escapeHTML(event.description)}</div>` : ''}</div>
+        <div><div class="calendar-event-title">${escapeHTML(event.title)}${event.priority === 'high' ? '<span class="calendar-priority-star" aria-label="Высокий приоритет">★</span>' : ''}</div>${event.description ? `<div class="calendar-event-description">${escapeHTML(event.description)}</div>` : ''}</div>
         <div class="calendar-event-actions">
           <button type="button" class="small-btn" data-calendar-toggle="${event.id}">${event.done ? 'Вернуть' : 'Готово'}</button>
           <button type="button" class="small-btn" data-calendar-edit="${event.id}">Изменить</button>
@@ -144,7 +144,7 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
       <div class="home-calendar-event${event.done ? ' done' : ''}" style="--home-event-color:${safeEventColor(event.color)}">
         <span class="home-calendar-event-time">${event.time ? escapeHTML(event.time) : 'Весь день'}</span>
         <span class="home-calendar-event-copy">
-          <span class="home-calendar-event-title">${escapeHTML(event.title)}</span>
+          <span class="home-calendar-event-title">${escapeHTML(event.title)}${event.priority === 'high' ? '<span class="calendar-priority-star" aria-label="Высокий приоритет">★</span>' : ''}</span>
           ${event.description ? `<span class="home-calendar-event-description">${escapeHTML(event.description)}</span>` : ''}
         </span>
         ${event.done ? '<span class="home-calendar-event-status">Готово</span>' : ''}
@@ -159,6 +159,7 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
     syncTimePlaceholder();
     form.elements.id.value = '';
     form.elements.date.value = state.selected;
+    form.elements.priority.value = 'normal';
     $('#calendar-editor-title', root).textContent = 'Добавить событие';
     form.querySelector('button[type="submit"]').textContent = 'Сохранить событие';
   }
@@ -171,6 +172,7 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
     form.elements.time.value = event?.time || '';
     syncTimePlaceholder();
     form.elements.description.value = event?.description || '';
+    form.elements.priority.value = event?.priority === 'high' ? 'high' : 'normal';
     form.elements.color.value = safeEventColor(event?.color);
     $('#calendar-editor-title', root).textContent = event ? 'Изменить событие' : 'Добавить событие';
     form.querySelector('button[type="submit"]').textContent = event ? 'Сохранить изменения' : 'Сохранить событие';
@@ -191,6 +193,7 @@ export function initCalendar({ all, put, remove, uid, today, toast }) {
       date,
       time: String(data.get('time') || ''),
       description: String(data.get('description') || '').trim(),
+      priority: data.get('priority') === 'high' ? 'high' : 'normal',
       color: safeEventColor(data.get('color')),
       done: previous?.done || false,
       created: previous?.created || today(),
