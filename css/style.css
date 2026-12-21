@@ -1796,3 +1796,16 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 
   .finance-panels .calendar-panel-content[hidden]{display:none!important;}
   .finance-primary-panels{display:grid;}
 }
+
+
+/* Compact always-visible finance goals card, placed above monthly statistics. */
+.finance-goals-card{padding:15px 18px;margin:0 0 14px;}
+.finance-goals-card .card-head{margin-bottom:10px;}
+.finance-goals-card .card-head h3{margin-top:3px;}
+.finance-goals-card .task-list{gap:7px;}
+.finance-goals-card .goal-card{padding:10px 12px;border-radius:11px;}
+@media(max-width:760px){
+  .finance-goals-card{padding:12px;margin-bottom:11px;}
+  .finance-goals-card .card-head{margin-bottom:8px;}
+  .finance-goals-card .goal-card{padding:9px 10px;}
+}
